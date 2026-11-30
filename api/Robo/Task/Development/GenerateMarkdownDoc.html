@@ -1310,6 +1310,16 @@ $child-&gt;setFoo($this-&gt;foo).</p></p>                </div>
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    <a target="_blank" rel="noopener" href="https://www.php.net/ReflectionMethod">ReflectionMethod</a>[]
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_sortMethods">sortMethods</a>(<a target="_blank" rel="noopener" href="https://www.php.net/ReflectionClass">ReflectionClass</a> $refl, array $methods)
+        
+                                            <p><p>Sort methods into a stable order.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     string
                 </div>
                 <div class="col-md-8">
@@ -1383,6 +1393,16 @@ $child-&gt;setFoo($this-&gt;foo).</p></p>                </div>
         
                                             <p class="no-description">No description</p>
                                     </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_documentDefaultValue">documentDefaultValue</a>(<a target="_blank" rel="noopener" href="https://www.php.net/ReflectionParameter">ReflectionParameter</a> $param)
+        
+                                            <p><p>Render the default value of a parameter.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -4461,8 +4481,62 @@ injection, not inflection.</p></p>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_sortMethods">
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L538">at line 538</a></div>
+        <code>            protected        <a target="_blank" rel="noopener" href="https://www.php.net/ReflectionMethod">ReflectionMethod</a>[]
+    <strong>sortMethods</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/ReflectionClass">ReflectionClass</a> $refl, array $methods)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Sort methods into a stable order.</p></p>                <p><p>The order of ReflectionClass::getMethods() for inherited and trait
+methods differs between PHP versions (e.g. PHP 8.5 vs. 8.4), which made
+the generated documentation depend on the PHP version it was built
+with. Methods are sorted by the class that declares them (the documented
+class first, then its parents from nearest to oldest), then methods
+written in that class's own file before methods from its traits, then
+by file and line, so source order is kept.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/ReflectionClass">ReflectionClass</a></td>
+                <td>$refl</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>array</td>
+                <td>$methods</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a target="_blank" rel="noopener" href="https://www.php.net/ReflectionMethod">ReflectionMethod</a>[]</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_documentClassSignature">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L527">at line 527</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L570">at line 570</a></div>
         <code>            protected        string
     <strong>documentClassSignature</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/ReflectionClass">ReflectionClass</a> $reflectionClass)
         </code>
@@ -4506,7 +4580,7 @@ injection, not inflection.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_documentClassDocBlock">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L558">at line 558</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L601">at line 601</a></div>
         <code>            protected        string
     <strong>documentClassDocBlock</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/ReflectionClass">ReflectionClass</a> $reflectionClass)
         </code>
@@ -4550,7 +4624,7 @@ injection, not inflection.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_documentMethod">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L575">at line 575</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L618">at line 618</a></div>
         <code>            protected        string
     <strong>documentMethod</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/ReflectionMethod">ReflectionMethod</a> $reflectedMethod)
         </code>
@@ -4594,7 +4668,7 @@ injection, not inflection.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_documentProperty">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L605">at line 605</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L648">at line 648</a></div>
         <code>            protected        string
     <strong>documentProperty</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/ReflectionProperty">ReflectionProperty</a> $reflectedProperty)
         </code>
@@ -4638,7 +4712,7 @@ injection, not inflection.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_documentPropertySignature">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L634">at line 634</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L677">at line 677</a></div>
         <code>            protected        string
     <strong>documentPropertySignature</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/ReflectionProperty">ReflectionProperty</a> $reflectedProperty)
         </code>
@@ -4682,7 +4756,7 @@ injection, not inflection.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_documentPropertyDocBlock">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L652">at line 652</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L695">at line 695</a></div>
         <code>            protected        string
     <strong>documentPropertyDocBlock</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/ReflectionProperty">ReflectionProperty</a> $reflectedProperty)
         </code>
@@ -4726,7 +4800,7 @@ injection, not inflection.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_documentParam">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L680">at line 680</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L726">at line 726</a></div>
         <code>            protected        string
     <strong>documentParam</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/ReflectionParameter">ReflectionParameter</a> $param)
         </code>
@@ -4769,8 +4843,52 @@ injection, not inflection.</p></p>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_documentDefaultValue">
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L756">at line 756</a></div>
+        <code>            protected        string
+    <strong>documentDefaultValue</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/ReflectionParameter">ReflectionParameter</a> $param)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Render the default value of a parameter.</p></p>                <p><p>Note that ReflectionParameter::allowsNull() is true for every untyped
+parameter, so it can't be used to decide whether the default is null.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/ReflectionParameter">ReflectionParameter</a></td>
+                <td>$param</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_indentDoc">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L710">at line 710</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L777">at line 777</a></div>
         <code>        static            string
     <strong>indentDoc</strong>(string $doc, int $indent = 3)
         </code>
@@ -4819,7 +4937,7 @@ injection, not inflection.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_documentMethodSignature">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L731">at line 731</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L798">at line 798</a></div>
         <code>            protected        string
     <strong>documentMethodSignature</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/ReflectionMethod">ReflectionMethod</a> $reflectedMethod)
         </code>
@@ -4863,7 +4981,7 @@ injection, not inflection.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_documentMethodDocBlock">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L758">at line 758</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L825">at line 825</a></div>
         <code>            protected        string
     <strong>documentMethodDocBlock</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/ReflectionMethod">ReflectionMethod</a> $reflectedMethod)
         </code>
@@ -4907,7 +5025,7 @@ injection, not inflection.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_documentMethodParametersAndReturnType">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L794">at line 794</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L864">at line 864</a></div>
         <code>            protected        string
     <strong>documentMethodParametersAndReturnType</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/ReflectionMethod">ReflectionMethod</a> $method, string $text)
         </code>
@@ -4956,7 +5074,7 @@ injection, not inflection.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_stringifyNamedType">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L912">at line 912</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Development/GenerateMarkdownDoc.php#L982">at line 982</a></div>
         <code>        static            string
     <strong>stringifyNamedType</strong>(ReflectionNamedType $type, <a target="_blank" rel="noopener" href="https://www.php.net/ReflectionClass">ReflectionClass</a> $moduleClass)
         </code>

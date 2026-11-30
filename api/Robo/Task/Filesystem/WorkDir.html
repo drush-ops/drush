@@ -99,7 +99,7 @@
 final desired location if all of the tasks in the collection succeed.  If
 there is a rollback, then the working directory is deleted.</p></p>            <p><pre><code class="language-php">&lt;?php
 $collection = $this-&gt;collectionBuilder();
-$workingPath = $collection-&gt;workDir("build")-&gt;getPath();
+$workingPath = $collection-&gt;workDir("build");
 $collection-&gt;taskFilesystemStack()
           -&gt;mkdir("$workingPath/log")
           -&gt;touch("$workingPath/log/error.txt");

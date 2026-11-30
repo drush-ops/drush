@@ -102,7 +102,7 @@ once the task collection is is part of completes.</p></p>            <p><p>Use W
 // Note that in this example, everything is deleted at
 // the end of $collection-&gt;run().
 $collection = $this-&gt;collectionBuilder();
-$tmpPath = $collection-&gt;tmpDir()-&gt;getPath();
+$tmpPath = $collection-&gt;tmpDir();
 $collection-&gt;taskFilesystemStack()
           -&gt;mkdir("$tmpPath/log")
           -&gt;touch("$tmpPath/log/error.txt");
