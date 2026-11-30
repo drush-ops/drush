@@ -73,6 +73,14 @@ jobs:
         run: |
           rm -rf gh-pages/latest/api
           composer api -- --only-version=${GITHUB_REF_NAME}
+      # mike builds with site_url set to /latest (canonical_version), so the og:image and
+      # twitter:image tags point at /latest/assets/images/social. The latest alias holds only
+      # redirect pages, so those images are a 404. Point the tags at this version's directory,
+      # where the build wrote the cards.
+      - name: Social card URLs
+        run: |
+          grep -rlZ --include='*.html' 'https://www.drush.org/latest/assets/images/social/' gh-pages/${GITHUB_REF_NAME} \
+            | xargs -0 -r sed -i "s#https://www.drush.org/latest/assets/images/social/#https://www.drush.org/${GITHUB_REF_NAME}/assets/images/social/#g"
       - uses: stefanzweifel/git-auto-commit-action@v4
         with:
           commit_message: "[CI] Add Doctum build"
