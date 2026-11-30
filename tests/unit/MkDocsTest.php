@@ -107,8 +107,8 @@ class MkDocsTest extends TestCase
 
     public function testAllMd(): void
     {
-        $install = new Command('pm:install')->setAliases(['in', 'en'])->setDescription('Install <info>modules</info>.');
-        $route = new Command('core:route')->setDescription('View a|b routes.');
+        $install = (new Command('pm:install'))->setAliases(['in', 'en'])->setDescription('Install <info>modules</info>.');
+        $route = (new Command('core:route'))->setDescription('View a|b routes.');
 
         $markdown = MkDocsCommand::allMd(['_global' => ['core:route' => $route], 'pm' => ['pm:install' => $install]]);
         // _global is presented as General, and a pipe is escaped.

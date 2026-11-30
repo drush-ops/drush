@@ -4,92 +4,36 @@ declare(strict_types=1);
 
 namespace Unish;
 
-use Drupal\field\Entity\FieldConfig;
-use Drupal\field\Entity\FieldStorageConfig;
-use Drupal\KernelTests\KernelTestBase;
 use Drupal\TestTools\Attribute\ShareEnvironment;
-use Drupal\user\Entity\Role;
-use Drupal\user\Entity\User;
 use Drush\Doctor\Commands\sql\SanitizeCommand;
-use Drush\EventSubscriber\sanitize\SanitizeCommentsSubscriber;
 use Drush\EventSubscriber\sanitize\SanitizeSessionsSubscriber;
 use Drush\EventSubscriber\sanitize\SanitizeUserFieldsSubscriber;
 use Drush\EventSubscriber\sanitize\SanitizeUserTableSubscriber;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use Symfony\Component\Console\Application;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\ApplicationTester;
 
 /**
- * Tests sql:sanitize and its subscribers.
- *
- * The subscribers add the options and do the work on console events, so the
- * command runs through an Application that has the container's command
- * loader and event dispatcher, as dr does.
+ * Tests sql:sanitize and the subscribers that need no optional module.
  */
 #[Group('commands')]
 #[RunTestsInSeparateProcesses]
 #[ShareEnvironment]
 #[CoversClass(SanitizeCommand::class)]
-#[CoversClass(SanitizeCommentsSubscriber::class)]
 #[CoversClass(SanitizeSessionsSubscriber::class)]
 #[CoversClass(SanitizeUserFieldsSubscriber::class)]
 #[CoversClass(SanitizeUserTableSubscriber::class)]
-class SqlSanitizeTest extends KernelTestBase
+class SqlSanitizeTest extends SqlSanitizeTestBase
 {
-    protected static $modules = ['system', 'user', 'field', 'text', 'filter'];
-
-    /**
-     * The uids of the two accounts. Serial values differ between drivers.
-     */
-    protected int $joe;
-    protected int $ed;
-
-    protected function setUpEnvironment(): void
-    {
-        $this->installEntitySchema('user');
-        // Deleting an account cleans up users_data.
-        $this->installSchema('user', ['users_data']);
-        $this->installConfig(['system', 'user']);
-
-        foreach (['field_bio' => 'text_long', 'field_nickname' => 'string', 'field_alt_mail' => 'email'] as $name => $type) {
-            FieldStorageConfig::create(['field_name' => $name, 'entity_type' => 'user', 'type' => $type])->save();
-            FieldConfig::create(['field_name' => $name, 'entity_type' => 'user', 'bundle' => 'user'])->save();
-        }
-        Role::create(['id' => 'editor', 'label' => 'Editor'])->save();
-
-        // uid 0, as on an installed site.
-        User::create(['uid' => 0, 'name' => '', 'status' => 0])->save();
-    }
-
-    /**
-     * Every test method sanitizes accounts of its own.
-     */
-    protected function setUp(): void
-    {
-        parent::setUp();
-        $this->joe = $this->createAccount('joe user', 'joe@example.com');
-        $this->ed = $this->createAccount('ed', 'ed@example.com', ['editor']);
-    }
-
     protected function resetEnvironment(): void
     {
         parent::resetEnvironment();
-        $entityTypeManager = $this->container->get('entity_type.manager');
-        $storage = $entityTypeManager->getStorage('user');
-        $storage->delete($storage->loadMultiple([$this->joe, $this->ed]));
-        // Remove the tables that ::testComments() and ::createSessionsTable()
-        // added.
-        if ($entityTypeManager->hasDefinition('comment')) {
-            $this->container->get('entity_type.listener')->onEntityTypeDelete($entityTypeManager->getDefinition('comment'));
-        }
+        // Remove the table that ::createSessionsTable() added.
         $schema = $this->container->get('database')->schema();
-        foreach (['comment_entity_statistics', 'sessions'] as $table) {
-            if ($schema->tableExists($table)) {
-                $schema->dropTable($table);
-            }
+        if ($schema->tableExists('sessions')) {
+            $schema->dropTable('sessions');
         }
     }
 
@@ -224,47 +168,6 @@ class SqlSanitizeTest extends KernelTestBase
         $this->assertStringContainsString('No text fields for users need sanitizing.', $tester->getDisplay());
     }
 
-    public function testComments(): void
-    {
-        // The subscriber is registered once the module is installed.
-        $this->enableModules(['comment']);
-        $this->installEntitySchema('comment');
-        // Deleting an account cleans up the comment statistics.
-        $this->installSchema('comment', ['comment_entity_statistics']);
-        $database = $this->container->get('database');
-        foreach ([0 => 'Visitor', $this->joe => 'joe user'] as $uid => $name) {
-            $cid = $uid ? 2 : 1;
-            $database->insert('comment_field_data')
-                ->fields([
-                    'cid' => $cid,
-                    'comment_type' => 'comment',
-                    'langcode' => 'en',
-                    'default_langcode' => 1,
-                    'status' => 1,
-                    'created' => 1,
-                    'changed' => 1,
-                    'thread' => '01/',
-                    'uid' => $uid,
-                    'entity_type' => 'node',
-                    'field_name' => 'comment',
-                    'name' => $name,
-                    'mail' => 'commenter@example.com',
-                    'homepage' => 'https://private.example.com',
-                ])
-                ->execute();
-        }
-
-        $tester = $this->sanitize();
-        $this->assertStringContainsString('* Remove comment display names and emails.', $tester->getDisplay());
-        $this->assertStringContainsString('Comment display names and emails removed.', $tester->getDisplay());
-
-        $rows = $database->select('comment_field_data', 'c')->fields('c', ['cid', 'name', 'mail', 'homepage'])->orderBy('cid')->execute()->fetchAll();
-        $this->assertEquals([
-            ['cid' => 1, 'name' => 'Anonymous', 'mail' => '', 'homepage' => 'http://example.com'],
-            ['cid' => 2, 'name' => "User{$this->joe}", 'mail' => "user+{$this->joe}@example.com", 'homepage' => 'http://example.com'],
-        ], array_map(fn(object $row): array => (array) $row, $rows));
-    }
-
     /**
      * Subscribers add their options whichever command runs, so help has them.
      */
@@ -283,59 +186,6 @@ class SqlSanitizeTest extends KernelTestBase
 
         $tester = new ApplicationTester($this->application());
         $this->assertSame(Command::FAILURE, $tester->run(['command' => SanitizeCommand::NAME, '--no-such-option' => true]));
-    }
-
-    /**
-     * Runs sql:sanitize the way dr does.
-     *
-     * @param string[] $inputs
-     */
-    protected function sanitize(array $options = [], bool $interactive = false, array $inputs = [], int $expected = Command::SUCCESS): ApplicationTester
-    {
-        $tester = new ApplicationTester($this->application());
-        $tester->setInputs($inputs);
-        $code = $tester->run(['command' => SanitizeCommand::NAME] + $options, ['interactive' => $interactive]);
-        $this->assertSame($expected, $code, $tester->getDisplay());
-        return $tester;
-    }
-
-    protected function application(): Application
-    {
-        $application = new Application();
-        $application->setAutoExit(false);
-        $application->setCommandLoader($this->container->get('console.command_loader'));
-        $application->setDispatcher($this->container->get('event_dispatcher'));
-        return $application;
-    }
-
-    /**
-     * @param string[] $roles
-     */
-    protected function createAccount(string $name, string $mail, array $roles = []): int
-    {
-        $account = User::create([
-            'name' => $name,
-            'mail' => $mail,
-            'init' => $mail,
-            'pass' => 'secret',
-            'status' => 1,
-            'roles' => $roles,
-            'field_bio' => 'Private bio',
-            'field_nickname' => 'Joey',
-            'field_alt_mail' => 'private@example.com',
-        ]);
-        $account->save();
-        return (int) $account->id();
-    }
-
-    protected function account(int $uid): User
-    {
-        return $this->container->get('entity_type.manager')->getStorage('user')->loadUnchanged($uid);
-    }
-
-    protected function passwordMatches(User $account, string $password): bool
-    {
-        return $this->container->get('password')->check($password, $account->getPassword());
     }
 
     protected function createSessionsTable(): void
