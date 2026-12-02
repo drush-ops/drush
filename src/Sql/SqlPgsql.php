@@ -61,7 +61,7 @@ class SqlPgsql extends SqlBase
      * @param $hide_password
      *   Not used in postgres. We always hide via a .pgpass file.
      */
-    public function creds($hide_password = true): string
+    public function creds($hide_password = true, $delete_defaults_file_on_exit = true): string
     {
         $dbSpec = $this->getDbSpec();
         // Some drush commands (e.g. site-install) want to connect to the

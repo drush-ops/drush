@@ -72,7 +72,11 @@ final class SqlCommands extends DrushCommands implements StdinAwareInterface
     public function connect($options = ['extra' => self::REQ]): string
     {
         $sql = SqlBase::create($options);
-        return $sql->connect(false);
+        if ($sql->getOption('show-passwords')) {
+            return $sql->connect(false);
+        }
+        // Keep the defaults-extra-file after Drush exits so $(drush sql:connect) works.
+        return $sql->connect(true, false);
     }
 
     /**
