@@ -13,7 +13,7 @@ class SqlSqlite extends SqlBase
         return 'sqlite3';
     }
 
-    public function creds($hide_password = true): string
+    public function creds($hide_password = true, $delete_defaults_file_on_exit = true): string
     {
         // SQLite doesn't do user management, instead relying on the filesystem
         // for that. So the only info we really need is the path to the database

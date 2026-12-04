@@ -61,7 +61,7 @@ class SqlMysql extends SqlBase
         $this->version = $version;
     }
 
-    public function creds($hide_password = true): string
+    public function creds($hide_password = true, $delete_defaults_file_on_exit = true): string
     {
         $dbSpec = $this->getDbSpec();
         if ($hide_password) {
@@ -77,7 +77,17 @@ password="{$dbSpec['password']}"
 {$unixSocket}
 EOT;
 
-            $file = drush_save_data_to_temp_file($contents);
+            if ($delete_defaults_file_on_exit) {
+                $file = drush_save_data_to_temp_file($contents);
+            }
+            else {
+                $file = tempnam(Drush::config()->tmp(), 'drush_sql_connect_');
+                if ($file === false) {
+                    throw new \RuntimeException('Could not create a temporary defaults file for mysql.');
+                }
+                file_put_contents($file, $contents);
+                chmod($file, 0600);
+            }
             $parameters['defaults-file'] = $file;
         } else {
             // User is required. Drupal calls it 'username'. MySQL calls it 'user'.

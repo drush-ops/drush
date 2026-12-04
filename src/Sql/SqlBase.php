@@ -175,9 +175,9 @@ abstract class SqlBase implements ConfigAwareInterface
      *  If TRUE, DBMS should try to hide password from process list.
      *  On mysql, that means using --defaults-file to supply the user+password.
      */
-    public function connect(bool $hide_password = true): string
+    public function connect(bool $hide_password = true, bool $delete_defaults_file_on_exit = true): string
     {
-        return trim($this->command() . ' ' . $this->creds($hide_password) . ' ' . $this->getOption('extra', $this->queryExtra));
+        return trim($this->command() . ' ' . $this->creds($hide_password, $delete_defaults_file_on_exit) . ' ' . $this->getOption('extra', $this->queryExtra));
     }
 
 
@@ -497,7 +497,7 @@ abstract class SqlBase implements ConfigAwareInterface
      *  If TRUE, DBMS should try to hide password from process list.
      *  On mysql, that means using --defaults-file to supply the user+password.
      */
-    public function creds(bool $hide_password = true): string
+    public function creds(bool $hide_password = true, bool $delete_defaults_file_on_exit = true): string
     {
         return '';
     }
