@@ -877,6 +877,29 @@ protected 'task' methods available on this object.</p></p>                </div>
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    <a href="../Robo/Task/Composer/Exec.html"><abbr title="Robo\Task\Composer\Exec">Exec</abbr></a>|<a href="../Robo/Collection/CollectionBuilder.html"><abbr title="Robo\Collection\CollectionBuilder">CollectionBuilder</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_taskComposerExec">taskComposerExec</a>(null|string $pathToComposer = null, bool $global = false)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"><small>from&nbsp;<a href="../Robo/Task/Composer/Tasks.html#method_taskComposerExec">
+<abbr title="Robo\Task\Composer\Tasks">Tasks</abbr></a></small></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../Robo/Task/Composer/RunScript.html"><abbr title="Robo\Task\Composer\RunScript">RunScript</abbr></a>|<a href="../Robo/Collection/CollectionBuilder.html"><abbr title="Robo\Collection\CollectionBuilder">CollectionBuilder</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_taskComposerRunScript">taskComposerRunScript</a>(null|string $pathToComposer = null)
+        
+                                            <p><p>Create a Composer script command.</p></p>                </div>
+                <div class="col-md-2"><small>from&nbsp;<a href="../Robo/Task/Composer/Tasks.html#method_taskComposerRunScript">
+<abbr title="Robo\Task\Composer\Tasks">Tasks</abbr></a></small></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     <a href="../Robo/Task/Bower/Install.html"><abbr title="Robo\Task\Bower\Install">Install</abbr></a>|<a href="../Robo/Collection/CollectionBuilder.html"><abbr title="Robo\Collection\CollectionBuilder">CollectionBuilder</abbr></a>
                 </div>
                 <div class="col-md-8">
@@ -3708,6 +3731,100 @@ protected 'task' methods available on this object.</p></p>
                     <table class="table table-condensed">
         <tr>
             <td><a href="../Robo/Task/Composer/CreateProject.html"><abbr title="Robo\Task\Composer\CreateProject">CreateProject</abbr></a>|<a href="../Robo/Collection/CollectionBuilder.html"><abbr title="Robo\Collection\CollectionBuilder">CollectionBuilder</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_taskComposerExec">
+        <div class="location">in <a href="../Robo/Task/Composer/Tasks.html#method_taskComposerExec">
+<abbr title="Robo\Task\Composer\Tasks">Tasks</abbr></a> <a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Composer/Tasks.php#L113">at line 113</a></div>
+        <code>            protected        <a href="../Robo/Task/Composer/Exec.html"><abbr title="Robo\Task\Composer\Exec">Exec</abbr></a>|<a href="../Robo/Collection/CollectionBuilder.html"><abbr title="Robo\Collection\CollectionBuilder">CollectionBuilder</abbr></a>
+    <strong>taskComposerExec</strong>(null|string $pathToComposer = null, bool $global = false)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p class="no-description">No description</p>
+                    
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>null|string</td>
+                <td>$pathToComposer</td>
+                <td><p>Path to Composer executable</p></td>
+            </tr>
+                    <tr>
+                <td>bool</td>
+                <td>$global</td>
+                <td><p>Run &quot;composer global exec&quot;</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../Robo/Task/Composer/Exec.html"><abbr title="Robo\Task\Composer\Exec">Exec</abbr></a>|<a href="../Robo/Collection/CollectionBuilder.html"><abbr title="Robo\Collection\CollectionBuilder">CollectionBuilder</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_taskComposerRunScript">
+        <div class="location">in <a href="../Robo/Task/Composer/Tasks.html#method_taskComposerRunScript">
+<abbr title="Robo\Task\Composer\Tasks">Tasks</abbr></a> <a href="https://github.com/drush-ops/drush/blob/13.x/vendor/consolidation/robo/src/Task/Composer/Tasks.php#L125">at line 125</a></div>
+        <code>            protected        <a href="../Robo/Task/Composer/RunScript.html"><abbr title="Robo\Task\Composer\RunScript">RunScript</abbr></a>|<a href="../Robo/Collection/CollectionBuilder.html"><abbr title="Robo\Collection\CollectionBuilder">CollectionBuilder</abbr></a>
+    <strong>taskComposerRunScript</strong>(null|string $pathToComposer = null)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Create a Composer script command.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>null|string</td>
+                <td>$pathToComposer</td>
+                <td><p>Path to Composer executable</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../Robo/Task/Composer/RunScript.html"><abbr title="Robo\Task\Composer\RunScript">RunScript</abbr></a>|<a href="../Robo/Collection/CollectionBuilder.html"><abbr title="Robo\Collection\CollectionBuilder">CollectionBuilder</abbr></a></td>
             <td></td>
         </tr>
     </table>
