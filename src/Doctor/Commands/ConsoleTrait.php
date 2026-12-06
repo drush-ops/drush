@@ -29,6 +29,12 @@ trait ConsoleTrait
      * rebuild replaces logger.console with an instance that has no console
      * logger attached, so it is done again after every rebuild. It also lets
      * kernel tests see the log output.
+     *
+     * @todo Drop the calls that follow a rebuild once Drush requires a Drupal
+     *   version where logger.console survives rebuilds. Booting UpdateKernel
+     *   does not help: updates still rebuild the container mid-run. Keep the
+     *   call at command start for kernel tests, where no ConsoleSubscriber
+     *   runs. See https://www.drupal.org/node/3638166
      */
     protected function attachConsoleLogger(ContainerInterface $container, OutputInterface $output): void
     {
