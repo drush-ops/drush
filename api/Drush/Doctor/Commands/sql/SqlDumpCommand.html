@@ -292,7 +292,7 @@ code. At -v the command line is shown on the error output.</p></p>              
                     <div class="method-item">
                     <h3 id="method_attachConsoleLogger">
         <div class="location">in <a href="../../../../Drush/Doctor/Commands/ConsoleTrait.html#method_attachConsoleLogger">
-<abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a> <a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/ConsoleTrait.php#L33">at line 33</a></div>
+<abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a> <a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/ConsoleTrait.php#L39">at line 39</a></div>
         <code>            protected        void
     <strong>attachConsoleLogger</strong>(<abbr title="Symfony\Component\DependencyInjection\ContainerInterface">ContainerInterface</abbr> $container, <abbr title="Symfony\Component\Console\Output\OutputInterface">OutputInterface</abbr> $output)
         </code>
@@ -307,6 +307,17 @@ code. At -v the command line is shown on the error output.</p></p>              
 rebuild replaces logger.console with an instance that has no console
 logger attached, so it is done again after every rebuild. It also lets
 kernel tests see the log output.</p></p>        
+                    <p>
+                        
+                                    <tr>
+                        <td>Drop</td>
+                        <td>the calls that follow a rebuild once Drush requires a Drupal
+version where logger.console survives rebuilds. Booting UpdateKernel
+does not help: updates still rebuild the container mid-run. Keep the
+call at command start for kernel tests, where no ConsoleSubscriber
+runs. See https://www.drupal.org/node/3638166</td>
+                        </tr>
+                            </p>
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
@@ -344,7 +355,7 @@ kernel tests see the log output.</p></p>
                     <div class="method-item">
                     <h3 id="method_ensureRoute">
         <div class="location">in <a href="../../../../Drush/Doctor/Commands/ConsoleTrait.html#method_ensureRoute">
-<abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a> <a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/ConsoleTrait.php#L46">at line 46</a></div>
+<abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a> <a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/ConsoleTrait.php#L52">at line 52</a></div>
         <code>            protected        void
     <strong>ensureRoute</strong>(<abbr title="Symfony\Component\DependencyInjection\ContainerInterface">ContainerInterface</abbr> $container)
         </code>
@@ -389,7 +400,7 @@ none, so give it the placeholder route kernel tests use.</p></p>
                     <div class="method-item">
                     <h3 id="method_table">
         <div class="location">in <a href="../../../../Drush/Doctor/Commands/ConsoleTrait.html#method_table">
-<abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a> <a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/ConsoleTrait.php#L59">at line 59</a></div>
+<abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a> <a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/ConsoleTrait.php#L65">at line 65</a></div>
         <code>            protected        string
     <strong>table</strong>(array $headers, array $rows)
         </code>
@@ -439,7 +450,7 @@ none, so give it the placeholder route kernel tests use.</p></p>
                     <div class="method-item">
                     <h3 id="method_plainText">
         <div class="location">in <a href="../../../../Drush/Doctor/Commands/ConsoleTrait.html#method_plainText">
-<abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a> <a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/ConsoleTrait.php#L69">at line 69</a></div>
+<abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a> <a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/ConsoleTrait.php#L75">at line 75</a></div>
         <code>            protected        string
     <strong>plainText</strong>(mixed $value, <abbr title="Symfony\Component\DependencyInjection\ContainerInterface">ContainerInterface</abbr>|null $container = null)
         </code>

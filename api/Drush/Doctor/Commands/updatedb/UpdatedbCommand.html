@@ -107,6 +107,17 @@ update.php runs with (UpdateServiceProvider: null caches, a compiler pass
 that tolerates missing services) by rebuilding the container itself, and
 switches back at the end. Updates run in-process as a non-progressive batch.</p></p>        </div>
             
+                    <p>
+                        
+                                    <tr>
+                        <td>Drop</td>
+                        <td>useUpdateContainer() and the invalidateContainer() call in
+afterOperation() once Drush requires Drupal 12.1, where dr can boot
+UpdateKernel through the kernel.class context value, and require that
+kernel instead. UpdateKernel never caches its container.
+See https://www.drupal.org/node/3638095</td>
+                        </tr>
+                            </p>
                 <h2>Traits</h2>
 
         
@@ -390,7 +401,7 @@ the update, as update.php does.</p></p>                </div>
                     <div class="method-item">
                     <h3 id="method_attachConsoleLogger">
         <div class="location">in <a href="../../../../Drush/Doctor/Commands/ConsoleTrait.html#method_attachConsoleLogger">
-<abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a> <a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/ConsoleTrait.php#L33">at line 33</a></div>
+<abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a> <a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/ConsoleTrait.php#L39">at line 39</a></div>
         <code>            protected        void
     <strong>attachConsoleLogger</strong>(<abbr title="Symfony\Component\DependencyInjection\ContainerInterface">ContainerInterface</abbr> $container, <abbr title="Symfony\Component\Console\Output\OutputInterface">OutputInterface</abbr> $output)
         </code>
@@ -405,6 +416,17 @@ the update, as update.php does.</p></p>                </div>
 rebuild replaces logger.console with an instance that has no console
 logger attached, so it is done again after every rebuild. It also lets
 kernel tests see the log output.</p></p>        
+                    <p>
+                        
+                                    <tr>
+                        <td>Drop</td>
+                        <td>the calls that follow a rebuild once Drush requires a Drupal
+version where logger.console survives rebuilds. Booting UpdateKernel
+does not help: updates still rebuild the container mid-run. Keep the
+call at command start for kernel tests, where no ConsoleSubscriber
+runs. See https://www.drupal.org/node/3638166</td>
+                        </tr>
+                            </p>
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
@@ -442,7 +464,7 @@ kernel tests see the log output.</p></p>
                     <div class="method-item">
                     <h3 id="method_ensureRoute">
         <div class="location">in <a href="../../../../Drush/Doctor/Commands/ConsoleTrait.html#method_ensureRoute">
-<abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a> <a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/ConsoleTrait.php#L46">at line 46</a></div>
+<abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a> <a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/ConsoleTrait.php#L52">at line 52</a></div>
         <code>            protected        void
     <strong>ensureRoute</strong>(<abbr title="Symfony\Component\DependencyInjection\ContainerInterface">ContainerInterface</abbr> $container)
         </code>
@@ -487,7 +509,7 @@ none, so give it the placeholder route kernel tests use.</p></p>
                     <div class="method-item">
                     <h3 id="method_table">
         <div class="location">in <a href="../../../../Drush/Doctor/Commands/ConsoleTrait.html#method_table">
-<abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a> <a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/ConsoleTrait.php#L59">at line 59</a></div>
+<abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a> <a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/ConsoleTrait.php#L65">at line 65</a></div>
         <code>            protected        string
     <strong>table</strong>(array $headers, array $rows)
         </code>
@@ -537,7 +559,7 @@ none, so give it the placeholder route kernel tests use.</p></p>
                     <div class="method-item">
                     <h3 id="method_plainText">
         <div class="location">in <a href="../../../../Drush/Doctor/Commands/ConsoleTrait.html#method_plainText">
-<abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a> <a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/ConsoleTrait.php#L69">at line 69</a></div>
+<abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a> <a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/ConsoleTrait.php#L75">at line 75</a></div>
         <code>            protected        string
     <strong>plainText</strong>(mixed $value, <abbr title="Symfony\Component\DependencyInjection\ContainerInterface">ContainerInterface</abbr>|null $container = null)
         </code>
@@ -758,7 +780,7 @@ per module, which update_resolve_dependencies() takes as input.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L55">at line 55</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L61">at line 61</a></div>
         <code>                    
     <strong>__construct</strong>(<abbr title="Drupal\Core\DrupalKernelInterface">DrupalKernelInterface</abbr> $kernel)
         </code>
@@ -793,7 +815,7 @@ per module, which update_resolve_dependencies() takes as input.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method___invoke">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L61">at line 61</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L67">at line 67</a></div>
         <code>                    int
     <strong>__invoke</strong>(<abbr title="Symfony\Component\Console\Input\InputInterface">InputInterface</abbr> $input, <abbr title="Symfony\Component\Console\Output\OutputInterface">OutputInterface</abbr> $output)
         </code>
@@ -842,7 +864,7 @@ per module, which update_resolve_dependencies() takes as input.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_checkRequirements">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L119">at line 119</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L125">at line 125</a></div>
         <code>            protected        bool
     <strong>checkRequirements</strong>(<abbr title="Symfony\Component\DependencyInjection\ContainerInterface">ContainerInterface</abbr> $container, <abbr title="Psr\Log\LoggerInterface">LoggerInterface</abbr> $logger)
         </code>
@@ -891,7 +913,7 @@ the update, as update.php does.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_runUpdates">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L154">at line 154</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L160">at line 160</a></div>
         <code>            protected        void
     <strong>runUpdates</strong>(array $start, <abbr title="Symfony\Component\Console\Output\OutputInterface">OutputInterface</abbr> $output)
         </code>
@@ -939,7 +961,7 @@ the update, as update.php does.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_updateOperation">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L198">at line 198</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L204">at line 204</a></div>
         <code>                    void
     <strong>updateOperation</strong>(string $module, int $number, array $dependencyMap, <abbr title="Symfony\Component\Console\Output\OutputInterface">OutputInterface</abbr> $output, array $context)
         </code>
@@ -1002,7 +1024,7 @@ the update, as update.php does.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_postUpdateOperation">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L219">at line 219</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L225">at line 225</a></div>
         <code>                    void
     <strong>postUpdateOperation</strong>(string $function, <abbr title="Symfony\Component\Console\Output\OutputInterface">OutputInterface</abbr> $output, array $context)
         </code>
@@ -1055,7 +1077,7 @@ the update, as update.php does.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_flushOperation">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L238">at line 238</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L244">at line 244</a></div>
         <code>                    void
     <strong>flushOperation</strong>(<abbr title="Symfony\Component\Console\Output\OutputInterface">OutputInterface</abbr> $output)
         </code>
@@ -1098,7 +1120,7 @@ the update, as update.php does.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_useUpdateContainer">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L248">at line 248</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L254">at line 254</a></div>
         <code>            protected        void
     <strong>useUpdateContainer</strong>(<abbr title="Symfony\Component\Console\Output\OutputInterface">OutputInterface</abbr> $output)
         </code>
@@ -1141,7 +1163,7 @@ the update, as update.php does.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_afterOperation">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L265">at line 265</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L271">at line 271</a></div>
         <code>            protected        void
     <strong>afterOperation</strong>(<abbr title="Symfony\Component\DependencyInjection\ContainerInterface">ContainerInterface</abbr> $before, <abbr title="Symfony\Component\Console\Output\OutputInterface">OutputInterface</abbr> $output)
         </code>
@@ -1193,7 +1215,7 @@ re-attached for the same reason.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_logStart">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L274">at line 274</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L280">at line 280</a></div>
         <code>            protected        void
     <strong>logStart</strong>(string $function, array $context)
         </code>
@@ -1242,7 +1264,7 @@ re-attached for the same reason.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_recordError">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L281">at line 281</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L287">at line 287</a></div>
         <code>            protected        void
     <strong>recordError</strong>(string $function, <a target="_blank" rel="noopener" href="https://www.php.net/Throwable">Throwable</a> $e, array $context)
         </code>
@@ -1296,7 +1318,7 @@ re-attached for the same reason.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_logResult">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L295">at line 295</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L301">at line 301</a></div>
         <code>            protected        void
     <strong>logResult</strong>(string $function, array $context, array|null $result)
         </code>
@@ -1350,7 +1372,7 @@ returned early because an earlier update aborted.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_container">
-        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L325">at line 325</a></div>
+        <div class="location"><a href="https://github.com/drush-ops/drush/blob/15.x/src/Doctor/Commands/updatedb/UpdatedbCommand.php#L331">at line 331</a></div>
         <code>            protected        <abbr title="Symfony\Component\DependencyInjection\ContainerInterface">ContainerInterface</abbr>
     <strong>container</strong>()
         </code>
