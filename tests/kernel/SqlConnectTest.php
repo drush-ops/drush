@@ -7,6 +7,7 @@ namespace Unish;
 use Drupal\Component\Serialization\Yaml;
 use Drupal\Core\Database\Database;
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\TestTools\Attribute\ShareEnvironment;
 use Drush\Doctor\Commands\sql\SqlConnectCommand;
 use Drush\Doctor\Sql\Client;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -25,6 +26,7 @@ use Symfony\Component\Process\Process;
  */
 #[Group('commands')]
 #[RunTestsInSeparateProcesses]
+#[ShareEnvironment]
 #[CoversClass(SqlConnectCommand::class)]
 class SqlConnectTest extends KernelTestBase
 {
@@ -66,6 +68,19 @@ class SqlConnectTest extends KernelTestBase
     {
         $display = $this->connect(['--db-url' => 'mysql://u:p@h:3307/db'])->getDisplay();
         $this->assertMatchesRegularExpression("/^(mysql|mariadb) --user=u --password=p --database=db --host=h --port=3307\n$/", $display);
+    }
+
+    /**
+     * SSL settings are keyed by PDO constants whose home depends on PHP.
+     */
+    public function testMysqlSsl(): void
+    {
+        if (!extension_loaded('pdo_mysql')) {
+            $this->markTestSkipped('pdo_mysql is not loaded.');
+        }
+        $ca = constant(defined('Pdo\Mysql::ATTR_SSL_CA') ? 'Pdo\Mysql::ATTR_SSL_CA' : 'PDO::MYSQL_ATTR_SSL_CA');
+        $client = Client::fromInfo(['driver' => 'mysql', 'database' => 'db', 'host' => 'h', 'pdo' => [$ca => '/certs/ca.pem']]);
+        $this->assertStringContainsString('--ssl-ca=/certs/ca.pem', $client->connectArguments());
     }
 
     public function testFormat(): void

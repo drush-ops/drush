@@ -36,9 +36,11 @@ composer kernel          # Drupal KernelTestBase tests driving commands with Com
 
 - Unit: pure functions, no side effects, no Drupal.
 - Kernel: extend `Drupal\KernelTests\KernelTestBase`, build the command from `$this->container` services, drive it with `Symfony\Component\Console\Tester\CommandTester`, assert on `getDisplay()` and the exit code. Preferred for new command tests; `tests/kernel/QueueTest.php` is the model. Needs `UNISH_DB_URL` (or `SIMPLETEST_DB`).
+- Kernel test classes declare `#[ShareEnvironment]` (core's `Drupal\TestTools\Attribute\ShareEnvironment`): schema, config and fixtures go in `setUpEnvironment()`, which runs once per class, and `resetEnvironment()` undoes what a test method changed. Test methods read ids from the entities they create and must pass alone and in any order. Modules are declared in `static::$modules`: core fails a sharing class whose `setUpEnvironment()` or test method changes the module list, so a test that needs another module gets a class of its own. A class that cannot share, such as one that installs modules, declares `#[ShareEnvironment(false)]` with the reason.
 
 ## Conventions
 
+- Drush supports Drupal 11.5+ and 12 on PHP 8.3+, so no PHP 8.4 syntax such as `new Foo()->bar()`. Guard core APIs that are newer than 11.5, as `DoctorServiceProvider` does. `src-drupal-compatibility/` holds copies of core classes that older cores lack.
 - Public API and configuration are stable across a major. Keep changes backward compatible; deprecate before removing.
 - Docs ship with the change. New commands, options, hooks, or attributes get their `docs/*.md` update in the same PR. `docs/commands/` is generated (`composer mk:docs`), not hand-edited.
 - Release branches are `15.x`, `13.x`, etc. PRs target `15.x` upstream at drush-ops/drush.
