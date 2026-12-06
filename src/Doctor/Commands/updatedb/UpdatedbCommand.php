@@ -26,6 +26,11 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  * that tolerates missing services) by rebuilding the container itself, and
  * switches back at the end. Updates run in-process as a non-progressive batch.
  *
+ * @todo Drop the in-command rebuild (useUpdateContainer(), afterOperation()
+ *   and the console logger re-attach) once Drush requires Drupal 12.1, where
+ *   dr can boot UpdateKernel through the kernel.class context value.
+ *   See https://www.drupal.org/node/3638095
+ *
  * @internal
  */
 #[AsCommand(
