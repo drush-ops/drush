@@ -1,0 +1,20 @@
+<?php
+
+/**
+ * @file
+ * Provides install functions for drush_requirements_class.
+ */
+
+use Drupal\Core\Hook\Attribute\LegacyRequirementsHook;
+use Drupal\drush_requirements_class\Install\Requirements\DrushRequirementsClassRequirements;
+
+/**
+ * Implements hook_requirements().
+ *
+ * Calls the requirements class, as contrib modules that still support older
+ * cores do. The class is only loadable once core's class check has loaded it.
+ */
+#[LegacyRequirementsHook]
+function drush_requirements_class_requirements($phase) {
+  return $phase === 'install' ? DrushRequirementsClassRequirements::getRequirements() : [];
+}
