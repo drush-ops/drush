@@ -145,10 +145,13 @@ final class PmCommands extends DrushCommands
             if (is_file($file)) {
                 require_once $file;
             }
-            // Once we've loaded the module, we can invoke its requirements hook.
-            $requirements = $this->getModuleHandler()->invoke($module, 'requirements', ['install']) ?? [];
-            if (function_exists('install_check_class_requirements')) {
-                $requirements = array_merge($requirements, install_check_class_requirements($this->extensionListModule->get($module)));
+            // Check the requirements class first and fall back to the hook, as drupal_check_module()
+            // does. A legacy hook_requirements() often calls the class, which only that check loads.
+            $requirements = function_exists('install_check_class_requirements')
+                ? install_check_class_requirements($this->extensionListModule->get($module))
+                : [];
+            if (empty($requirements)) {
+                $requirements = $this->getModuleHandler()->invoke($module, 'requirements', ['install']) ?? [];
             }
             if (is_array($requirements) && drupal_requirements_severity($requirements) == REQUIREMENT_ERROR) {
                 $error = true;

@@ -20,6 +20,26 @@ use Drush\Commands\sql\SqlCommands;
  */
 class PmInUnListInfoTest extends CommandUnishTestCase
 {
+    public function testInstallChecksRequirementsClassBeforeLegacyHook()
+    {
+        $this->setUpDrupal(1, true);
+        $this->drush(StatusCommands::STATUS, [], ['field' => 'drupal-version']);
+        if (version_compare($this->getOutput(), '11.2', '<')) {
+            $this->markTestSkipped('Install requirements classes need Drupal 11.2 or later.');
+        }
+
+        // The module's legacy hook_requirements() calls its requirements class,
+        // which only loads once the class requirements have been checked.
+        $this->drush(PmCommands::INSTALL, ['drush_requirements_class'], [], null, null, self::EXIT_ERROR, null, [
+          'UNISH_FAIL_INSTALL_REQUIREMENTS' => 'drush_requirements_class',
+        ]);
+        $this->assertStringContainsString('Class install requirements not met.', $this->getErrorOutput());
+
+        $this->drush(PmCommands::INSTALL, ['drush_requirements_class']);
+        $this->drush(PmCommands::LIST, [], ['status' => 'enabled']);
+        $this->assertStringContainsString('drush_requirements_class', $this->getOutput());
+    }
+
     public function testEnDisUnList()
     {
         $sites = $this->setUpDrupal(1, true);

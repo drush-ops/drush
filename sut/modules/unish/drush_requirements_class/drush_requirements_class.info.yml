@@ -1,0 +1,4 @@
+name: Drush requirements class
+description: 'Checks its install requirements in an Install/Requirements class, with a legacy hook_requirements() for older cores.'
+core_version_requirement: ^11.2
+type: module
