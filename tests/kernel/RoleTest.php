@@ -158,6 +158,9 @@ class RoleTest extends KernelTestBase
         return $tester;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function listJson(array $input = []): array
     {
         $display = $this->list($input + ['--format' => 'json'])->getDisplay();
