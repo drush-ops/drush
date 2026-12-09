@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 /**
  * Batched update that finishes on its third pass.
+ * @param array<string, mixed> $sandbox
  */
 function drush_empty_module_update_8002(array &$sandbox): string
 {

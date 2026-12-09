@@ -11,6 +11,7 @@ use Drupal\Core\Utility\UpdateException;
 
 /**
  * Batched update that returns a message, then fails.
+ * @param array<string, mixed> $sandbox
  */
 function drush_empty_module_update_8002(array &$sandbox): string
 {
