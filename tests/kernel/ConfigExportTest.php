@@ -185,7 +185,7 @@ class ConfigExportTest extends KernelTestBase
         $exportStorage = $this->container->get('config.storage.export');
         // The export storage is built once per request. Reset it so that it
         // sees config changed since the previous run.
-        (function () {
+        (function (): void {
             unset($this->storage);
         })->call($exportStorage);
         $tester = new CommandTester(new ConfigExportCommand($exportStorage, $syncFactory));

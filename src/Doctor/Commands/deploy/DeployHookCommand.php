@@ -77,6 +77,7 @@ final class DeployHookCommand
 
     /**
      * Batch operation: runs one pass of one deploy hook.
+     * @param array<string, mixed> $context
      */
     public function hookOperation(string $function, OutputInterface $output, array &$context): void
     {

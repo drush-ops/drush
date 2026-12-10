@@ -277,6 +277,9 @@ final class UpdatedbCommand
         }
     }
 
+    /**
+     * @param array<string, mixed> $context
+     */
     protected function logStart(string $function, array $context): void
     {
         if (empty($context['sandbox'])) {
@@ -284,6 +287,9 @@ final class UpdatedbCommand
         }
     }
 
+    /**
+     * @param array<string, mixed> $context
+     */
     protected function recordError(string $function, \Throwable $e, array &$context): void
     {
         $this->updateLogger($this->container())->error('@message', ['@message' => $e->getMessage()]);
@@ -297,6 +303,7 @@ final class UpdatedbCommand
      * @param array|null $result
      *   The operation's entry in the batch results, or NULL when the worker
      *   returned early because an earlier update aborted.
+     * @param array<string, mixed> $context
      */
     protected function logResult(string $function, array $context, ?array $result): void
     {
