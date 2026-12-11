@@ -23,4 +23,15 @@ class BatchTest extends CommandUnishTestCase
         $this->assertStringContainsString('!!! ArrayObject does its job.', $error_output);
         $this->assertStringContainsString('Result count is 5', $error_output);
     }
+
+    public function testBatchReportsProgressMessage(): void
+    {
+        $this->setUpDrupal(1, true);
+        $options = [
+            'include' => __DIR__,
+            'verbose' => null,
+        ];
+        $this->drush('unit-batch', [], $options);
+        $this->assertStringContainsString('Completed 1 of 1.', $this->getErrorOutput());
+    }
 }
