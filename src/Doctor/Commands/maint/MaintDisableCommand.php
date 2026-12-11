@@ -19,12 +19,12 @@ use Symfony\Component\Console\Command\Command;
     name: self::NAME,
     description: 'Take the site out of maintenance mode.',
 )]
-final class MaintDisableCommand
+final readonly class MaintDisableCommand
 {
     public const string NAME = 'maint:disable';
 
     public function __construct(
-        private readonly StateInterface $state,
+        private StateInterface $state,
     ) {
     }
 

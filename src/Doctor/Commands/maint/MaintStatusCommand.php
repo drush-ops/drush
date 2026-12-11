@@ -38,7 +38,7 @@ use Symfony\Component\Console\Output\OutputInterface;
         'mstatus',
     ],
 )]
-final class MaintStatusCommand
+final readonly class MaintStatusCommand
 {
     public const string NAME = 'maint:status';
 
@@ -51,7 +51,7 @@ final class MaintStatusCommand
     public const int EXIT_ERROR_WITH_CLARITY = 3;
 
     public function __construct(
-        private readonly StateInterface $state,
+        private StateInterface $state,
     ) {
     }
 
