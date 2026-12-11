@@ -176,7 +176,7 @@ EOT;
             $domain = ($dbSpec['host'] == 'localhost') ? 'localhost' : '%';
             $user = sprintf("'%s'@'%s'", $dbSpec['username'], $domain);
             $sql[] = sprintf("DROP USER IF EXISTS %s;", $user);
-            $sql[] = sprintf("CREATE USER %s IDENTIFIED WITH mysql_native_password;", $user);
+            $sql[] = sprintf("CREATE USER %s;", $user);
 
             // For MariaDB, ALTER USER was introduced in version 10.2. Support
             // for 10.1 ended in October 2020.
