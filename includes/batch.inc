@@ -269,6 +269,20 @@ function _drush_batch_worker() {
         $queue->deleteItem($item);
         $current_set['count']--;
         $current_set['sandbox'] = [];
+
+        // Report progress with the same placeholders as core's _batch_process().
+        $current = $current_set['total'] - $current_set['count'];
+        $elapsed = (int) (microtime(TRUE) - $current_set['start']);
+        $date_formatter = \Drupal::service('date.formatter');
+        $progress_message = strtr((string) $current_set['progress_message'], [
+          '@remaining' => $current_set['count'],
+          '@total' => $current_set['total'],
+          '@current' => $current,
+          '@percentage' => _batch_api_percentage($current_set['total'], $current),
+          '@elapsed' => $date_formatter->formatInterval($elapsed),
+          '@estimate' => $date_formatter->formatInterval((int) ($elapsed * $current_set['count'] / $current)),
+        ]);
+        Drush::logger()->info(strip_tags($progress_message));
       }
     }
 
