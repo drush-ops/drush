@@ -132,7 +132,7 @@ class EntityTest extends KernelTestBase
         $storage->create(['uid' => 3, 'name' => 'carol', 'status' => 1])->save();
         $tester = $this->delete(['entity-type' => 'user'], ['yes']);
         $this->assertStringContainsString('Deleted user entity Ids: 2, 3', $tester->getDisplay());
-        $remaining = array_map('intval', array_keys($storage->loadMultiple()));
+        $remaining = array_map(intval(...), array_keys($storage->loadMultiple()));
         sort($remaining);
         $this->assertSame([0, 1], $remaining);
     }
@@ -296,6 +296,6 @@ class EntityTest extends KernelTestBase
     protected function nodeIds(): array
     {
         $ids = $this->entityTypeManager->getStorage('node')->getQuery()->accessCheck(false)->sort('nid')->execute();
-        return array_map('intval', array_values($ids));
+        return array_map(intval(...), array_values($ids));
     }
 }
