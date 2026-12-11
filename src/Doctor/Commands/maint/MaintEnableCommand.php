@@ -19,12 +19,12 @@ use Symfony\Component\Console\Command\Command;
     name: self::NAME,
     description: 'Put the site into maintenance mode.',
 )]
-final class MaintEnableCommand
+final readonly class MaintEnableCommand
 {
     public const string NAME = 'maint:enable';
 
     public function __construct(
-        private readonly StateInterface $state,
+        private StateInterface $state,
     ) {
     }
 
