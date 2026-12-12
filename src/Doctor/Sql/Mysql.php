@@ -146,7 +146,7 @@ class Mysql extends Client
         foreach ([...$tables->structure, ...$tables->skip] as $table) {
             $ignored[] = '--ignore-table=' . $database . '.' . $table;
         }
-        if ($ignored) {
+        if ($ignored !== []) {
             $command .= ' ' . implode(' ', $ignored);
         }
         // A second run appends the schema of the structure-only tables.
