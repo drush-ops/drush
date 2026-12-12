@@ -20,6 +20,7 @@ return RectorConfig::configure()
     ->withAttributesSets()
     ->withImportNames(importShortClasses: false, removeUnusedImports: true)
     ->withPreparedSets(deadCode: true, codeQuality: true, typeDeclarations: true)
+    ->withRules([\Rector\CodingStyle\Rector\Assign\SplitDoubleAssignRector::class])
     ->withSkip([
         StrlenZeroToIdenticalEmptyStringRector::class,
         ExplicitBoolCompareRector::class,
