@@ -32,7 +32,7 @@ final class RouteCommand
     public const string NAME = 'core:route';
 
     public function __construct(
-        protected RouteProviderInterface $routeProvider,
+        private RouteProviderInterface $routeProvider,
     ) {
     }
 
@@ -95,7 +95,7 @@ final class RouteCommand
      * Stringable becomes its string, other objects become their public
      * properties.
      */
-    protected function normalize(mixed $value): mixed
+    private function normalize(mixed $value): mixed
     {
         if (is_array($value)) {
             return array_map($this->normalize(...), $value);

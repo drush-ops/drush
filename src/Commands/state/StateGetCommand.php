@@ -27,7 +27,7 @@ final class StateGetCommand
     public const string NAME = 'state:get';
 
     public function __construct(
-        protected StateInterface $state,
+        private StateInterface $state,
     ) {
     }
 
@@ -61,7 +61,7 @@ final class StateGetCommand
      * missing key prints nothing. Arrays and objects fall back to yaml so
      * that nothing is lost.
      */
-    protected function renderRaw(mixed $value): string
+    private function renderRaw(mixed $value): string
     {
         return match (true) {
             $value === null => '',
