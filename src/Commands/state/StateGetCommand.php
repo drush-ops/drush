@@ -27,7 +27,7 @@ final class StateGetCommand
     public const string NAME = 'state:get';
 
     public function __construct(
-        protected StateInterface $state,
+        private StateInterface $state,
     ) {
     }
 

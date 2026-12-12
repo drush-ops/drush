@@ -32,7 +32,7 @@ final class RouteCommand
     public const string NAME = 'core:route';
 
     public function __construct(
-        protected RouteProviderInterface $routeProvider,
+        private RouteProviderInterface $routeProvider,
     ) {
     }
 
