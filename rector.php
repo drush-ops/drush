@@ -19,6 +19,7 @@ return RectorConfig::configure()
     ->withRules([\Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector::class])
     ->withParallel()
     ->withAttributesSets()
+    ->withRules([\Rector\CodingStyle\Rector\String_\SimplifyQuoteEscapeRector::class])
     ->withImportNames(importShortClasses: false, removeUnusedImports: true)
     ->withPreparedSets(deadCode: true, codeQuality: true, typeDeclarations: true)
     ->withSkip([

@@ -24,8 +24,8 @@ use Symfony\Component\Yaml\Yaml;
     aliases: ['cset', 'config-set'],
     usages: [
         'config:set system.site name MySite',
-        'config:set user.role.anonymous permissions \'[]\'',
-        'config:set system.site name \'NULL\'',
+        "config:set user.role.anonymous permissions '[]'",
+        "config:set system.site name 'NULL'",
         'config:set system.performance css.preprocess false',
         "config:set --input-format=yaml system.site page {403: '403', front: home}",
         'config:set --input-format=yaml user.role.authenticated permissions [foo,bar]',

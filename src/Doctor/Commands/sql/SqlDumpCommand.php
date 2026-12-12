@@ -71,7 +71,7 @@ final class SqlDumpCommand
         string $database = 'default',
         #[Option('The name of a target within the specified database connection.')]
         string $target = 'default',
-        #[Option('A database URL such as mysql://root:pass@localhost:3306/dbname, used instead of the site\'s settings.', name: 'db-url')]
+        #[Option("A database URL such as mysql://root:pass@localhost:3306/dbname, used instead of the site's settings.", name: 'db-url')]
         ?string $dbUrl = null,
     ): int {
         $connection = $this->connection($database, $target, $dbUrl);

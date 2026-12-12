@@ -18,7 +18,7 @@ use Symfony\Component\Process\Process;
  */
 #[AsCommand(
     name: self::NAME,
-    description: 'Open a SQL command-line interface using Drupal\'s credentials.',
+    description: "Open a SQL command-line interface using Drupal's credentials.",
     aliases: ['sqlc', 'sql-cli'],
     usages: [
         'sql:cli',
@@ -41,7 +41,7 @@ final class SqlCliCommand
         string $database = 'default',
         #[Option('The name of a target within the specified database connection.')]
         string $target = 'default',
-        #[Option('A database URL such as mysql://root:pass@localhost:3306/dbname, used instead of the site\'s settings.', name: 'db-url')]
+        #[Option("A database URL such as mysql://root:pass@localhost:3306/dbname, used instead of the site's settings.", name: 'db-url')]
         ?string $dbUrl = null,
     ): int {
         if ($this->hasPipedInput()) {
