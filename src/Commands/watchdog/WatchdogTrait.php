@@ -282,14 +282,14 @@ trait WatchdogTrait
      */
     protected function renderRecords(array $records, ?string $fields, ?OutputFormat $format): string
     {
-        $selected = $this->selectFields($fields, $format === null ? self::DEFAULT_FIELDS : array_keys(self::LABELS));
+        $selected = $this->selectFields($fields, !$format instanceof OutputFormat ? self::DEFAULT_FIELDS : array_keys(self::LABELS));
         if ($fields !== null) {
             foreach ($records as &$record) {
                 $record = array_intersect_key($record, array_flip($selected));
             }
             unset($record);
         }
-        if ($format !== null) {
+        if ($format instanceof OutputFormat) {
             return $this->encode($records, $format);
         }
         $rows = [];
@@ -304,7 +304,7 @@ trait WatchdogTrait
      */
     protected function renderRecord(array $record, ?OutputFormat $format): string
     {
-        if ($format !== null) {
+        if ($format instanceof OutputFormat) {
             return $this->encode($record, $format);
         }
         $rows = [];

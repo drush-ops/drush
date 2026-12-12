@@ -86,7 +86,7 @@ final class WatchdogListCommand
         $records = $this->fetchRecords($this->where($type, $severity, $substring, 'AND', $severityMin), $count, $full);
         if ($records === []) {
             (new SymfonyStyle($input, $output))->getErrorStyle()->note((string) $this->t('No log messages available.'));
-            if ($format === null) {
+            if (!$format instanceof OutputFormat) {
                 return Command::SUCCESS;
             }
         }
