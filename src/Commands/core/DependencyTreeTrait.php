@@ -144,7 +144,7 @@ trait DependencyTreeTrait
             OutputFormat::Yaml => rtrim(Yaml::encode($this->tree), "\n"),
             null => $this->drawTree($root),
         };
-        $output->writeln($result, !$format instanceof OutputFormat ? OutputInterface::OUTPUT_NORMAL : OutputInterface::OUTPUT_RAW);
+        $output->writeln($result, $format instanceof OutputFormat ? OutputInterface::OUTPUT_RAW : OutputInterface::OUTPUT_NORMAL);
     }
 
     /**
