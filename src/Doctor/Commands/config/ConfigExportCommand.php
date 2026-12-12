@@ -53,8 +53,8 @@ final class ConfigExportCommand
         // constructor would break `dr list` for every command.
         try {
             $sync = $this->syncFactory->get();
-        } catch (ConfigDirectoryNotDefinedException $e) {
-            $io->error($e->getMessage());
+        } catch (ConfigDirectoryNotDefinedException $configDirectoryNotDefinedException) {
+            $io->error($configDirectoryNotDefinedException->getMessage());
             return Command::FAILURE;
         }
 
