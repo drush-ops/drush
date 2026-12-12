@@ -282,7 +282,7 @@ trait WatchdogTrait
      */
     protected function renderRecords(array $records, ?string $fields, ?OutputFormat $format): string
     {
-        $selected = $this->selectFields($fields, !$format instanceof OutputFormat ? self::DEFAULT_FIELDS : array_keys(self::LABELS));
+        $selected = $this->selectFields($fields, $format instanceof OutputFormat ? array_keys(self::LABELS) : self::DEFAULT_FIELDS);
         if ($fields !== null) {
             foreach ($records as &$record) {
                 $record = array_intersect_key($record, array_flip($selected));
