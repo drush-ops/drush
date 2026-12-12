@@ -95,7 +95,7 @@ final class RouteCommand
      * Stringable becomes its string, other objects become their public
      * properties.
      */
-    protected function normalize(mixed $value): mixed
+    private function normalize(mixed $value): mixed
     {
         if (is_array($value)) {
             return array_map($this->normalize(...), $value);
