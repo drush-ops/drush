@@ -95,7 +95,7 @@ final class ExtensionUninstallCommand
             $unknown[] = $name;
         }
 
-        if (!empty($unknown)) {
+        if ($unknown !== []) {
             $io->error((string) $this->formatPlural(
                 count($unknown),
                 'The following could not be found as a module or theme: @names.',
@@ -109,7 +109,7 @@ final class ExtensionUninstallCommand
         // require combining two different dependency-resolution and uninstall
         // processes e.g. a theme may depend on a module being uninstalled
         // first.
-        if (!empty($modules) && !empty($themes)) {
+        if ($modules !== [] && $themes !== []) {
             $io->error((string) $this->t('Cannot uninstall modules (@modules) and themes (@themes) in the same command. Run "ex:uninstall" separately for each.', [
                 '@modules' => implode(', ', $modules),
                 '@themes' => implode(', ', $themes),
@@ -117,7 +117,7 @@ final class ExtensionUninstallCommand
             return Command::FAILURE;
         }
 
-        $is_theme = !empty($themes);
+        $is_theme = $themes !== [];
         $type = $is_theme ? 'theme' : 'module';
         $names = $is_theme ? $themes : $modules;
         $data = $is_theme ? $theme_data : $module_data;
