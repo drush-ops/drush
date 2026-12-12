@@ -22,6 +22,7 @@ return RectorConfig::configure()
     ->withRules([\Rector\CodingStyle\Rector\String_\SimplifyQuoteEscapeRector::class])
     ->withImportNames(importShortClasses: false, removeUnusedImports: true)
     ->withPreparedSets(deadCode: true, codeQuality: true, typeDeclarations: true)
+    ->withRules([\Rector\CodingStyle\Rector\Assign\SplitDoubleAssignRector::class])
     ->withSkip([
         StrlenZeroToIdenticalEmptyStringRector::class,
         ExplicitBoolCompareRector::class,

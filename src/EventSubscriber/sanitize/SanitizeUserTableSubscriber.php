@@ -92,7 +92,8 @@ final class SanitizeUserTableSubscriber implements EventSubscriberInterface
         $input = $event->getInput();
         $query = $this->database->update('users_field_data')->condition('uid', 0, '>');
         // Update::fields() replaces earlier calls, so collect the values.
-        $fields = $messages = [];
+        $fields = [];
+        $messages = [];
 
         $password = $input->getOption('sanitize-password');
         if ($this->isEnabled($password)) {
@@ -147,7 +148,8 @@ final class SanitizeUserTableSubscriber implements EventSubscriberInterface
         if (!array_intersect($parts, array_keys(self::EMAIL_TOKENS))) {
             return [null, []];
         }
-        $sql = $arguments = [];
+        $sql = [];
+        $arguments = [];
         foreach ($parts as $delta => $part) {
             if (isset(self::EMAIL_TOKENS[$part])) {
                 $sql[] = self::EMAIL_TOKENS[$part];
