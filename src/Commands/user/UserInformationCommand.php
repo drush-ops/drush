@@ -92,7 +92,7 @@ class UserInformationCommand
             $rows[$id] = $this->infoArray($account);
         }
 
-        $selected = $this->selectFields($fields, $format === null ? self::INF_DEFAULT_FIELDS : array_keys(self::INF_LABELS));
+        $selected = $this->selectFields($fields, $format instanceof OutputFormat ? array_keys(self::INF_LABELS) : self::INF_DEFAULT_FIELDS);
         if ($fields !== null) {
             foreach ($rows as &$row) {
                 $row = array_intersect_key($row, array_flip($selected));
