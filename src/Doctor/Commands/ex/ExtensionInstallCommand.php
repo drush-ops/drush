@@ -224,7 +224,7 @@ final class ExtensionInstallCommand
         foreach ($resolved as $machine_name) {
             $label = sprintf('%s (%s)', $data[$machine_name]->info['name'], $machine_name);
             $links = $this->getExtensionLinks($machine_name, $data[$machine_name]);
-            if ($links) {
+            if ($links !== []) {
                 $label .= ' — ' . implode(', ', $links);
             }
             $items[] = $label;
