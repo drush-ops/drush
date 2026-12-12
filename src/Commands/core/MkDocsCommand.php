@@ -51,7 +51,8 @@ final class MkDocsCommand
         }
 
         $global_options = self::globalOptions($application);
-        $nav = $redirects = [];
+        $nav = [];
+        $redirects = [];
         $categories = self::categorize($application->all());
         foreach ($categories as $category => $commands) {
             // The first category also links to the page that lists everything.
