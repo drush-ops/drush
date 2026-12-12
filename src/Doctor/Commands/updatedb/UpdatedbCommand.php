@@ -211,9 +211,9 @@ final class UpdatedbCommand
         $container = $this->container();
         try {
             $container->get(DatabaseUpdate::class)->doOne($module, $number, $dependencyMap, $context);
-        } catch (\Throwable $e) {
+        } catch (\Throwable $throwable) {
             // doOne() catches and logs exceptions; errors reach here.
-            $this->recordError($function, $e, $context);
+            $this->recordError($function, $throwable, $context);
         }
         $this->afterOperation($container, $output);
         $this->logResult($function, $context, $context['results'][$module][$number] ?? null);
@@ -231,8 +231,8 @@ final class UpdatedbCommand
         $container = $this->container();
         try {
             update_invoke_post_update($function, $context);
-        } catch (\Throwable $e) {
-            $this->recordError($function, $e, $context);
+        } catch (\Throwable $throwable) {
+            $this->recordError($function, $throwable, $context);
         }
         $this->afterOperation($container, $output);
         $this->logResult($function, $context, $context['results'][$extension][$name] ?? null);

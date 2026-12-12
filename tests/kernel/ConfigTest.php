@@ -238,8 +238,8 @@ class ConfigTest extends KernelTestBase
         try {
             $tester->execute(['config_name' => 'system.performance,no.such.config']);
             $this->fail('Expected an exception.');
-        } catch (\InvalidArgumentException $e) {
-            $this->assertSame('Config no.such.config does not exist', $e->getMessage());
+        } catch (\InvalidArgumentException $invalidArgumentException) {
+            $this->assertSame('Config no.such.config does not exist', $invalidArgumentException->getMessage());
         }
         // Nothing is deleted when one of the names is unknown.
         $this->assertFalse($this->config('system.performance')->isNew());

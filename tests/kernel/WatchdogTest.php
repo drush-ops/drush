@@ -220,8 +220,8 @@ class WatchdogTest extends KernelTestBase
         try {
             $command($output);
             $this->fail('Expected the output to stop the loop.');
-        } catch (\RuntimeException $e) {
-            $this->assertSame('Stop tailing.', $e->getMessage());
+        } catch (\RuntimeException $runtimeException) {
+            $this->assertSame('Stop tailing.', $runtimeException->getMessage());
         }
         $display = $output->fetch();
         foreach (['Tail one.', 'Tail two.', 'Tail three.'] as $message) {
@@ -306,8 +306,8 @@ class WatchdogTest extends KernelTestBase
         try {
             $this->delete(['substring' => 'all'], ['no']);
             $this->fail('A declined confirmation did not abort the command.');
-        } catch (UserAbortException $e) {
-            $this->assertSame('Operation cancelled by user.', $e->getMessage());
+        } catch (UserAbortException $userAbortException) {
+            $this->assertSame('Operation cancelled by user.', $userAbortException->getMessage());
         }
         $this->assertSame(4, $this->countRecords());
 

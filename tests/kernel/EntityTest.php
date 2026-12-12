@@ -92,8 +92,8 @@ class EntityTest extends KernelTestBase
         try {
             $this->delete(['entity-type' => 'node'], ['no']);
             $this->fail('A declined confirmation did not abort the command.');
-        } catch (UserAbortException $e) {
-            $this->assertSame('Operation cancelled by user.', $e->getMessage());
+        } catch (UserAbortException $userAbortException) {
+            $this->assertSame('Operation cancelled by user.', $userAbortException->getMessage());
         }
         $this->assertSame($ids, $this->nodeIds());
     }
@@ -142,8 +142,8 @@ class EntityTest extends KernelTestBase
         try {
             $this->delete(['entity-type' => 'no_such_type'], [], false);
             $this->fail('An unknown entity type was accepted.');
-        } catch (\InvalidArgumentException $e) {
-            $this->assertSame('Unknown entity type: no_such_type', $e->getMessage());
+        } catch (\InvalidArgumentException $invalidArgumentException) {
+            $this->assertSame('Unknown entity type: no_such_type', $invalidArgumentException->getMessage());
         }
     }
 
@@ -206,8 +206,8 @@ class EntityTest extends KernelTestBase
         try {
             $this->save(['entity-type' => 'node', '--state' => 'draft']);
             $this->fail('A moderation state was accepted without content moderation.');
-        } catch (\InvalidArgumentException $e) {
-            $this->assertSame("article $nid does not support content moderation.", $e->getMessage());
+        } catch (\InvalidArgumentException $invalidArgumentException) {
+            $this->assertSame("article $nid does not support content moderation.", $invalidArgumentException->getMessage());
         }
     }
 
@@ -227,8 +227,8 @@ class EntityTest extends KernelTestBase
         try {
             $this->save(['entity-type' => 'no_such_type']);
             $this->fail('An unknown entity type was accepted.');
-        } catch (\InvalidArgumentException $e) {
-            $this->assertSame('Unknown entity type: no_such_type', $e->getMessage());
+        } catch (\InvalidArgumentException $invalidArgumentException) {
+            $this->assertSame('Unknown entity type: no_such_type', $invalidArgumentException->getMessage());
         }
     }
 

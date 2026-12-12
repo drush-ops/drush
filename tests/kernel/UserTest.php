@@ -98,14 +98,14 @@ class UserTest extends KernelTestBase
         try {
             $tester->execute(['name' => self::NAME]);
             $this->fail('A duplicate user name was accepted.');
-        } catch (\InvalidArgumentException $e) {
-            $this->assertSame('There is already a user account with the name example', $e->getMessage());
+        } catch (\InvalidArgumentException $invalidArgumentException) {
+            $this->assertSame('There is already a user account with the name example', $invalidArgumentException->getMessage());
         }
         try {
             $tester->execute(['name' => 'another', '--mail' => self::MAIL]);
             $this->fail('A duplicate mail was accepted.');
-        } catch (\InvalidArgumentException $e) {
-            $this->assertSame('There is already a user account with the email ' . self::MAIL, $e->getMessage());
+        } catch (\InvalidArgumentException $invalidArgumentException) {
+            $this->assertSame('There is already a user account with the email ' . self::MAIL, $invalidArgumentException->getMessage());
         }
     }
 
@@ -139,8 +139,8 @@ class UserTest extends KernelTestBase
         try {
             $this->information(['names' => self::NAME, '--fields' => 'name,nope']);
             $this->fail('An unknown field was accepted.');
-        } catch (\InvalidArgumentException $e) {
-            $this->assertSame('Unknown field(s): nope', $e->getMessage());
+        } catch (\InvalidArgumentException $invalidArgumentException) {
+            $this->assertSame('Unknown field(s): nope', $invalidArgumentException->getMessage());
         }
     }
 

@@ -175,8 +175,8 @@ class WhyTest extends KernelTestBase
         try {
             $tester->execute(['config' => 'system.site']);
             $this->fail('Expected an exception for a simple config name.');
-        } catch (\InvalidArgumentException $e) {
-            $this->assertSame('Invalid system.site config entity.', $e->getMessage());
+        } catch (\InvalidArgumentException $invalidArgumentException) {
+            $this->assertSame('Invalid system.site config entity.', $invalidArgumentException->getMessage());
         }
 
         $this->installModules(['dependent3']);
@@ -250,8 +250,8 @@ class WhyTest extends KernelTestBase
         try {
             (new CommandTester($this->whyModuleCommand()))->execute($input);
             $this->fail("Expected: $message");
-        } catch (\InvalidArgumentException $e) {
-            $this->assertSame($message, $e->getMessage());
+        } catch (\InvalidArgumentException $invalidArgumentException) {
+            $this->assertSame($message, $invalidArgumentException->getMessage());
         }
     }
 

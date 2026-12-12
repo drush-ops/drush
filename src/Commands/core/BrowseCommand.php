@@ -40,8 +40,8 @@ final class BrowseCommand
         }
         try {
             $link = Url::fromUserInput('/' . $path, ['absolute' => true])->toString();
-        } catch (\InvalidArgumentException $e) {
-            throw new \InvalidArgumentException((string) $this->t('@path is not a valid site path: @reason', ['@path' => $path, '@reason' => $e->getMessage()]), 0, $e);
+        } catch (\InvalidArgumentException $invalidArgumentException) {
+            throw new \InvalidArgumentException((string) $this->t('@path is not a valid site path: @reason', ['@path' => $path, '@reason' => $invalidArgumentException->getMessage()]), 0, $invalidArgumentException);
         }
         $output->writeln($link);
 

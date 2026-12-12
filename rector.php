@@ -16,6 +16,7 @@ return RectorConfig::configure()
         __DIR__ . '/tests',
     ])
     ->withPhpSets()
+    ->withRules([\Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector::class])
     ->withParallel()
     ->withAttributesSets()
     ->withImportNames(importShortClasses: false, removeUnusedImports: true)
