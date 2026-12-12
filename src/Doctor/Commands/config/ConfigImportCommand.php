@@ -78,8 +78,8 @@ final class ConfigImportCommand
         try {
             $importer->validate();
             $importer->import();
-        } catch (ConfigImporterException $e) {
-            $io->error($e->getMessage());
+        } catch (ConfigImporterException $configImporterException) {
+            $io->error($configImporterException->getMessage());
             return Command::FAILURE;
         }
 

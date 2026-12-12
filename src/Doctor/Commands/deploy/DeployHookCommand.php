@@ -91,10 +91,10 @@ final class DeployHookCommand
         }
         try {
             $message = $function($context['sandbox']);
-        } catch (\Throwable $e) {
+        } catch (\Throwable $throwable) {
             $this->aborted = $function;
             $logger = $this->logger($output);
-            $logger->error('@message', ['@message' => $e->getMessage()]);
+            $logger->error('@message', ['@message' => $throwable->getMessage()]);
             $logger->error('Deploy hook failed: @function', $args);
             return;
         }
