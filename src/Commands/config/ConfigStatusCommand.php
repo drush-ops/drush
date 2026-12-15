@@ -93,12 +93,12 @@ final class ConfigStatusCommand
             // On stderr, so that json and yaml output stays parseable.
             (new SymfonyStyle($input, $output))->getErrorStyle()->note((string) $this->t('No differences between DB and sync directory.'));
             // An empty table would be nothing but headers.
-            if ($format === null) {
+            if (!$format instanceof OutputFormat) {
                 return Command::SUCCESS;
             }
         }
 
-        if ($format === null) {
+        if (!$format instanceof OutputFormat) {
             $color_map = [
                 'Only in DB' => 'green',
                 'Only in sync dir' => 'red',
