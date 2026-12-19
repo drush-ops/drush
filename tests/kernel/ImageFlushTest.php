@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Unish;
 
 use Drupal\Core\Extension\ModuleHandlerInterface;
+use Drupal\image\Entity\ImageStyle;
 use Drupal\TestTools\Attribute\ShareEnvironment;
 use Drush\Commands\core\ImageFlushCommand;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -23,6 +24,12 @@ use Symfony\Component\Console\Tester\CommandTester;
 #[CoversClass(ImageFlushCommand::class)]
 class ImageFlushTest extends ImageTestBase
 {
+    protected function setUpEnvironment(): void
+    {
+        parent::setUpEnvironment();
+        ImageStyle::create(['name' => 'all', 'label' => 'All'])->save();
+    }
+
     public function testFlushOne(): void
     {
         $this->derive('small');
@@ -60,6 +67,31 @@ class ImageFlushTest extends ImageTestBase
         $this->assertStringContainsString('Choose a style to flush', $tester->getDisplay());
         $this->assertStringContainsString('Image style tiny flushed.', $tester->getDisplay());
         $this->assertFileExists($this->derivativeUri('small'));
+        $this->assertFileDoesNotExist($this->derivativeUri('tiny'));
+    }
+
+    public function testFlushInteractiveStyleNamedAll(): void
+    {
+        $this->derive('all');
+        $this->derive('tiny');
+
+        $tester = $this->flushTester();
+        $tester->setInputs(['all']);
+        $this->assertSame(Command::SUCCESS, $tester->execute([], ['interactive' => true]));
+        $this->assertStringContainsString('Image style all flushed.', $tester->getDisplay());
+        $this->assertFileDoesNotExist($this->derivativeUri('all'));
+        $this->assertFileExists($this->derivativeUri('tiny'));
+    }
+
+    public function testFlushInteractiveDefault(): void
+    {
+        $this->derive('all');
+        $this->derive('tiny');
+
+        $tester = $this->flushTester();
+        $tester->setInputs(['']);
+        $this->assertSame(Command::SUCCESS, $tester->execute([], ['interactive' => true]));
+        $this->assertFileDoesNotExist($this->derivativeUri('all'));
         $this->assertFileDoesNotExist($this->derivativeUri('tiny'));
     }
 
