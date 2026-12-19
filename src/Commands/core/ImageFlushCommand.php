@@ -50,10 +50,15 @@ class ImageFlushCommand
             return;
         }
         $styles = $this->allStyleNames();
-        $choices = array_merge(['all'], $styles);
+        $choices = array_combine($styles, $styles);
+        $allKey = isset($choices['all']) ? '*' : 'all';
         $io = new SymfonyStyle($input, $output);
-        $choice = $io->choice((string) $this->t('Choose a style to flush'), array_combine($choices, $choices), 'all');
-        $input->setArgument('style-names', $choice === 'all' ? implode(',', $styles) : $choice);
+        $choice = $io->choice(
+            (string) $this->t('Choose a style to flush'),
+            [$allKey => (string) $this->t('All styles')] + $choices,
+            $allKey,
+        );
+        $input->setArgument('style-names', $choice === $allKey ? implode(',', $styles) : $choice);
     }
 
     public function __invoke(
