@@ -45,7 +45,7 @@
     "behat/mink": "^1.11",
     "composer/installers": "^2",
     "cweagans/composer-patches": "~1.7.3",
-    "drupal/core-recommended": "12.x-dev",
+    "drupal/core-recommended": "^12",
     "jetbrains/phpstorm-attributes": "^1.0",
     "mglaman/phpstan-drupal": "^2",
     "mikey179/vfsstream": "^1.6.11",
