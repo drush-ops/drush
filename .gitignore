@@ -28,3 +28,6 @@ sut/modules/contrib
 
 # Zensical build cache
 .cache
+
+# Amp orb portal files
+.amp/portals/*

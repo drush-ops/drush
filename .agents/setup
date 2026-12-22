@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Prepares an Amp orb for Drush: PHP 8.5 (composer.json's platform pin), Composer,
+# and the Composer dependencies, which put Drupal core under sut/.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+step() { echo "==> $*"; SECONDS=0; }
+done_step() { echo "    took ${SECONDS}s"; }
+
+PHP_VERSION=8.5
+# The extensions CI installs for Drupal, plus unzip and git for Composer.
+packages=(
+  "php$PHP_VERSION-cli" "php$PHP_VERSION-curl" "php$PHP_VERSION-gd" "php$PHP_VERSION-mbstring"
+  "php$PHP_VERSION-sqlite3" "php$PHP_VERSION-xml" "php$PHP_VERSION-zip" unzip git
+)
+
+step "PHP $PHP_VERSION"
+missing=()
+for pkg in "${packages[@]}"; do
+  dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q 'install ok installed' || missing+=("$pkg")
+done
+if ((${#missing[@]})); then
+  # Debian ships an older PHP, so use the Sury repository.
+  if [ ! -f /etc/apt/sources.list.d/sury-php.list ]; then
+    sudo apt-get update -qq
+    sudo apt-get install -y -qq ca-certificates curl lsb-release >/dev/null
+    sudo curl -fsSL --compressed -o /usr/share/keyrings/sury-php.gpg https://packages.sury.org/php/apt.gpg
+    echo "deb [signed-by=/usr/share/keyrings/sury-php.gpg] https://packages.sury.org/php/ $(lsb_release -sc) main" \
+      | sudo tee /etc/apt/sources.list.d/sury-php.list >/dev/null
+  fi
+  sudo apt-get update -qq
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends "${missing[@]}" >/dev/null
+fi
+# CI's PHP settings: no deprecation noise, no mail, 1 GB memory.
+sudo cp .docker/zz-php.ini "/etc/php/$PHP_VERSION/cli/conf.d/99-drush.ini"
+php -v | head -1
+done_step
+
+step "Composer"
+if ! command -v composer >/dev/null; then
+  sudo curl -fsSL --compressed -o /usr/local/bin/composer https://getcomposer.org/download/latest-stable/composer.phar
+  sudo chmod +x /usr/local/bin/composer
+fi
+composer --version
+done_step
+
+step "Composer dependencies"
+export COMPOSER_NO_INTERACTION=1
+# composer.lock is gitignored, so the orb keeps its own. Resolve again only when it is
+# missing or composer.json changed. Keep composer.json's source install of drupal/core:
+# its dist archive omits core/tests, which the kernel suite bootstraps from.
+if [ -f composer.lock ] && composer validate --no-check-all --no-check-publish -q 2>/dev/null; then
+  composer install --no-progress
+else
+  composer update --no-progress
+fi
+done_step
