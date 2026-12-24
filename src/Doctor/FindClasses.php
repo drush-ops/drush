@@ -34,7 +34,7 @@ class FindClasses
         }
 
         $relativePath = str_replace('\\', '/', substr($namespace, strlen(self::ROOT_NAMESPACE)));
-        $directory = dirname(__DIR__) . '/' . $relativePath;
+        $directory = __DIR__ . '/../' . $relativePath;
         if (!is_dir($directory)) {
             return [];
         }

@@ -93,7 +93,7 @@ final class ExtensionInstallCommand
             }
         }
 
-        if (!empty($unknown)) {
+        if ($unknown !== []) {
             $io->error((string) $this->formatPlural(
                 count($unknown),
                 'The following could not be found as a module or theme: @names.',
@@ -108,7 +108,7 @@ final class ExtensionInstallCommand
         // even depend on a module being installed first). Keep each invocation
         // to a single extension type rather than guessing at the correct
         // ordering.
-        if (!empty($modules) && !empty($themes)) {
+        if ($modules !== [] && $themes !== []) {
             $io->error((string) $this->t('Cannot install modules (@modules) and themes (@themes) in the same command. Run "ex:install" separately for each.', [
                 '@modules' => implode(', ', $modules),
                 '@themes' => implode(', ', $themes),
@@ -116,7 +116,7 @@ final class ExtensionInstallCommand
             return Command::FAILURE;
         }
 
-        $is_theme = !empty($themes);
+        $is_theme = $themes !== [];
         $type = $is_theme ? 'theme' : 'module';
         $names = $is_theme ? $themes : $modules;
         $data = $is_theme ? $theme_data : $module_data;
@@ -238,7 +238,7 @@ final class ExtensionInstallCommand
         foreach ($resolved as $machine_name) {
             $label = sprintf('%s (%s)', $data[$machine_name]->info['name'], $machine_name);
             $links = $this->getExtensionLinks($machine_name, $data[$machine_name]);
-            if ($links) {
+            if ($links !== []) {
                 $label .= ' — ' . implode(', ', $links);
             }
             $items[] = $label;
