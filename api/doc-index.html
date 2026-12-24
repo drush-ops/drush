@@ -137,7 +137,8 @@
 <abbr title="Drush\Commands\core\DependencyTreeTrait">DependencyTreeTrait</abbr>::buildDependents</a>() &mdash; <em>Method in class <a href="Drush/Commands/core/DependencyTreeTrait.html"><abbr title="Drush\Commands\core\DependencyTreeTrait">DependencyTreeTrait</abbr></a></em></dt>
                     <dd><p>Records the reverse relation: dependency -&gt; dependents.</p></dd><dt><a href="Drush/Commands/core/DependencyTreeTrait.html#method_buildTree">
 <abbr title="Drush\Commands\core\DependencyTreeTrait">DependencyTreeTrait</abbr>::buildTree</a>() &mdash; <em>Method in class <a href="Drush/Commands/core/DependencyTreeTrait.html"><abbr title="Drush\Commands\core\DependencyTreeTrait">DependencyTreeTrait</abbr></a></em></dt>
-                    <dd><p>Builds the nested dependency tree.</p></dd>        </dl><h2 id="letterC">C</h2>
+                    <dd><p>Builds the nested dependency tree.</p></dd><dt><a href="Drush/Doctor/Commands/BatchTrait.html"><abbr title="Drush\Doctor\Commands\BatchTrait">BatchTrait</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Doctor/Commands.html">Drush\Doctor\Commands</a></em></dt>
+                    <dd><p>Runs update functions as a batch, in worker processes.</p></dd>        </dl><h2 id="letterC">C</h2>
         <dl id="indexC"><dt><a href="Drush/Commands/cache/CacheClearCommand.html"><abbr title="Drush\Commands\cache\CacheClearCommand">CacheClearCommand</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Commands/cache.html">Drush\Commands\cache</a></em></dt>
                     <dd></dd><dt><a href="Drush/Commands/cache/CacheClearCommand.html#method_clearBins">
 <abbr title="Drush\Commands\cache\CacheClearCommand">CacheClearCommand</abbr>::clearBins</a>() &mdash; <em>Method in class <a href="Drush/Commands/cache/CacheClearCommand.html"><abbr title="Drush\Commands\cache\CacheClearCommand">CacheClearCommand</abbr></a></em></dt>
@@ -175,7 +176,9 @@
 <abbr title="Drush\Commands\core\MkDocsCommand">MkDocsCommand</abbr>::categoryLabel</a>() &mdash; <em>Method in class <a href="Drush/Commands/core/MkDocsCommand.html"><abbr title="Drush\Commands\core\MkDocsCommand">MkDocsCommand</abbr></a></em></dt>
                     <dd><p>The heading for a category. _global only exists to sort first.</p></dd><dt>$<a href="Drush/Commands/watchdog/WatchdogTrait.html#property_connection">
 <abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr>#connection</a> &mdash; <em>Property in class <a href="Drush/Commands/watchdog/WatchdogTrait.html"><abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr></a></em></dt>
-                    <dd></dd><dt><a href="Drush/Doctor/Commands/ConsoleTrait.html"><abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Doctor/Commands.html">Drush\Doctor\Commands</a></em></dt>
+                    <dd></dd><dt><a href="Drush/Doctor/Commands/BatchTrait.html#method_container">
+<abbr title="Drush\Doctor\Commands\BatchTrait">BatchTrait</abbr>::container</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/BatchTrait.html"><abbr title="Drush\Doctor\Commands\BatchTrait">BatchTrait</abbr></a></em></dt>
+                    <dd><p>The current container, which changes when a run rebuilds it.</p></dd><dt><a href="Drush/Doctor/Commands/ConsoleTrait.html"><abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Doctor/Commands.html">Drush\Doctor\Commands</a></em></dt>
                     <dd><p>Console helpers shared by the commands that run under dr only.</p></dd><dt><a href="Drush/Doctor/Commands/config/ConfigCommandTrait.html"><abbr title="Drush\Doctor\Commands\config\ConfigCommandTrait">ConfigCommandTrait</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Doctor/Commands/config.html">Drush\Doctor\Commands\config</a></em></dt>
                     <dd><p>A copy of core's \Drupal\Core\Config\Command\ConfigCommandTrait (core
 commit e1b2512322). Remove it with the commands that use it.</p></dd><dt><a href="Drush/Doctor/Commands/config/ConfigExportCommand.html"><abbr title="Drush\Doctor\Commands\config\ConfigExportCommand">ConfigExportCommand</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Doctor/Commands/config.html">Drush\Doctor\Commands\config</a></em></dt>
@@ -183,7 +186,7 @@ commit e1b2512322). Remove it with the commands that use it.</p></dd><dt><a href
 commit e1b2512322), registered with dr only on core versions that do not
 have that command. Remove it once they all do.</p></dd><dt><a href="Drush/Doctor/Commands/config/ConfigImportCommand.html"><abbr title="Drush\Doctor\Commands\config\ConfigImportCommand">ConfigImportCommand</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Doctor/Commands/config.html">Drush\Doctor\Commands\config</a></em></dt>
                     <dd><p>A copy of core's \Drupal\Core\Config\Command\ConfigImportCommand (core
-commit 5ac1f0d7b5), registered with dr only on core versions that do not
+commit 5ac1f0d7b5, and merge request 18334), registered with dr only on core versions that do not
 have that command. Remove it once they all do.</p></dd><dt><a href="Drush/Doctor/Commands/sql/SqlTrait.html#method_connectionInfo">
 <abbr title="Drush\Doctor\Commands\sql\SqlTrait">SqlTrait</abbr>::connectionInfo</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/sql/SqlTrait.html"><abbr title="Drush\Doctor\Commands\sql\SqlTrait">SqlTrait</abbr></a></em></dt>
                     <dd><p>The connection info the command works with.</p></dd><dt><a href="Drush/Doctor/Commands/sql/SqlTrait.html#method_connection">
@@ -196,9 +199,7 @@ themselves. A --db-url connection is registered under its own key.</p></dd><dt><
                     <dd><p>A shell command line that opens the client on the connection.</p></dd><dt><a href="Drush/Doctor/Commands/updatedb/UpdatedbCommand.html#method_checkRequirements">
 <abbr title="Drush\Doctor\Commands\updatedb\UpdatedbCommand">UpdatedbCommand</abbr>::checkRequirements</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/updatedb/UpdatedbCommand.html"><abbr title="Drush\Doctor\Commands\updatedb\UpdatedbCommand">UpdatedbCommand</abbr></a></em></dt>
                     <dd><p>Logs requirement warnings and errors; returns FALSE when an error blocks
-the update, as update.php does.</p></dd><dt><a href="Drush/Doctor/Commands/updatedb/UpdatedbCommand.html#method_container">
-<abbr title="Drush\Doctor\Commands\updatedb\UpdatedbCommand">UpdatedbCommand</abbr>::container</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/updatedb/UpdatedbCommand.html"><abbr title="Drush\Doctor\Commands\updatedb\UpdatedbCommand">UpdatedbCommand</abbr></a></em></dt>
-                    <dd><p>The current container, which changes as the run rebuilds it.</p></dd><dt><a href="Drush/Doctor/Sql/Client.html"><abbr title="Drush\Doctor\Sql\Client">Client</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Doctor/Sql.html">Drush\Doctor\Sql</a></em></dt>
+the update, as update.php does.</p></dd><dt><a href="Drush/Doctor/Sql/Client.html"><abbr title="Drush\Doctor\Sql\Client">Client</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Doctor/Sql.html">Drush\Doctor\Sql</a></em></dt>
                     <dd><p>The command-line client for one database connection, for the sql commands
 that run under dr.</p></dd><dt><a href="Drush/Doctor/Sql/Client.html#method_connectArguments">
 <abbr title="Drush\Doctor\Sql\Client">Client</abbr>::connectArguments</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Sql/Client.html"><abbr title="Drush\Doctor\Sql\Client">Client</abbr></a></em></dt>
@@ -210,7 +211,11 @@ that run under dr.</p></dd><dt><a href="Drush/Doctor/Sql/Client.html#method_conn
 <abbr title="Drush\Doctor\Sql\Pgsql">Pgsql</abbr>::connectArguments</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Sql/Pgsql.html"><abbr title="Drush\Doctor\Sql\Pgsql">Pgsql</abbr></a></em></dt>
                     <dd><p>Options that make the client connect to this database.</p></dd><dt><a href="Drush/Doctor/Sql/Sqlite.html#method_connectArguments">
 <abbr title="Drush\Doctor\Sql\Sqlite">Sqlite</abbr>::connectArguments</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Sql/Sqlite.html"><abbr title="Drush\Doctor\Sql\Sqlite">Sqlite</abbr></a></em></dt>
-                    <dd><p>Options that make the client connect to this database.</p></dd><dt><a href="Drush/Event/CacheClearEvent.html"><abbr title="Drush\Event\CacheClearEvent">CacheClearEvent</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Event.html">Drush\Event</a></em></dt>
+                    <dd><p>Options that make the client connect to this database.</p></dd><dt><a href="Drush/Doctor/TokenlessBatchStorage.html#method_create">
+<abbr title="Drush\Doctor\TokenlessBatchStorage">TokenlessBatchStorage</abbr>::create</a>() &mdash; <em>Method in class <a href="Drush/Doctor/TokenlessBatchStorage.html"><abbr title="Drush\Doctor\TokenlessBatchStorage">TokenlessBatchStorage</abbr></a></em></dt>
+                    <dd></dd><dt><a href="Drush/Doctor/TokenlessBatchStorage.html#method_cleanup">
+<abbr title="Drush\Doctor\TokenlessBatchStorage">TokenlessBatchStorage</abbr>::cleanup</a>() &mdash; <em>Method in class <a href="Drush/Doctor/TokenlessBatchStorage.html"><abbr title="Drush\Doctor\TokenlessBatchStorage">TokenlessBatchStorage</abbr></a></em></dt>
+                    <dd></dd><dt><a href="Drush/Event/CacheClearEvent.html"><abbr title="Drush\Event\CacheClearEvent">CacheClearEvent</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Event.html">Drush\Event</a></em></dt>
                     <dd></dd><dt><a href="Drush/Utils/StringUtils.html#method_csvToArray">
 <abbr title="Drush\Utils\StringUtils">StringUtils</abbr>::csvToArray</a>() &mdash; <em>Method in class <a href="Drush/Utils/StringUtils.html"><abbr title="Drush\Utils\StringUtils">StringUtils</abbr></a></em></dt>
                     <dd><p>Convert a csv string, or an array of items which
@@ -245,7 +250,9 @@ may contain csv strings, into an array of items.</p></dd>        </dl><h2 id="le
 <abbr title="Drush\Doctor\Sql\Sqlite">Sqlite</abbr>::dumpProgram</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Sql/Sqlite.html"><abbr title="Drush\Doctor\Sql\Sqlite">Sqlite</abbr></a></em></dt>
                     <dd><p>The dump binary.</p></dd><dt><a href="Drush/Doctor/Sql/Sqlite.html#method_dumpCommand">
 <abbr title="Drush\Doctor\Sql\Sqlite">Sqlite</abbr>::dumpCommand</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Sql/Sqlite.html"><abbr title="Drush\Doctor\Sql\Sqlite">Sqlite</abbr></a></em></dt>
-                    <dd><p>A shell command line that dumps the database to stdout.</p></dd>        </dl><h2 id="letterE">E</h2>
+                    <dd><p>A shell command line that dumps the database to stdout.</p></dd><dt><a href="Drush/Doctor/TokenlessBatchStorage.html#method_delete">
+<abbr title="Drush\Doctor\TokenlessBatchStorage">TokenlessBatchStorage</abbr>::delete</a>() &mdash; <em>Method in class <a href="Drush/Doctor/TokenlessBatchStorage.html"><abbr title="Drush\Doctor\TokenlessBatchStorage">TokenlessBatchStorage</abbr></a></em></dt>
+                    <dd></dd>        </dl><h2 id="letterE">E</h2>
         <dl id="indexE"><dt>$<a href="Drush/Commands/core/DependencyTreeTrait.html#property_entityTypeManager">
 <abbr title="Drush\Commands\core\DependencyTreeTrait">DependencyTreeTrait</abbr>#entityTypeManager</a> &mdash; <em>Property in class <a href="Drush/Commands/core/DependencyTreeTrait.html"><abbr title="Drush\Commands\core\DependencyTreeTrait">DependencyTreeTrait</abbr></a></em></dt>
                     <dd></dd><dt><a href="Drush/Commands/core/MkDocsCommand.html#method_editUrl">
@@ -253,20 +260,13 @@ may contain csv strings, into an array of items.</p></dd>        </dl><h2 id="le
                     <dd><p>The URL for editing the file that defines a command, if known.</p></dd><dt><a href="Drush/Commands/entity/EntityDeleteCommand.html"><abbr title="Drush\Commands\entity\EntityDeleteCommand">EntityDeleteCommand</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Commands/entity.html">Drush\Commands\entity</a></em></dt>
                     <dd></dd><dt><a href="Drush/Commands/entity/EntitySaveCommand.html"><abbr title="Drush\Commands\entity\EntitySaveCommand">EntitySaveCommand</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Commands/entity.html">Drush\Commands\entity</a></em></dt>
                     <dd></dd><dt><a href="Drush/Commands/entity/EntityTrait.html"><abbr title="Drush\Commands\entity\EntityTrait">EntityTrait</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Commands/entity.html">Drush\Commands\entity</a></em></dt>
-                    <dd><p>Helpers shared by the entity commands.</p></dd><dt><a href="Drush/Commands/user/UserCancelCommand.html#method_ensureRoute">
-<abbr title="Drush\Commands\user\UserCancelCommand">UserCancelCommand</abbr>::ensureRoute</a>() &mdash; <em>Method in class <a href="Drush/Commands/user/UserCancelCommand.html"><abbr title="Drush\Commands\user\UserCancelCommand">UserCancelCommand</abbr></a></em></dt>
-                    <dd><p>batch_process() builds a URL from the current route, and the request
-that dr creates has none, so give it the same placeholder route that
-KernelTestBase uses.</p></dd><dt>$<a href="Drush/Commands/watchdog/WatchdogTrait.html#property_entityTypeManager">
+                    <dd><p>Helpers shared by the entity commands.</p></dd><dt>$<a href="Drush/Commands/watchdog/WatchdogTrait.html#property_entityTypeManager">
 <abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr>#entityTypeManager</a> &mdash; <em>Property in class <a href="Drush/Commands/watchdog/WatchdogTrait.html"><abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr></a></em></dt>
                     <dd></dd><dt><a href="Drush/Commands/watchdog/WatchdogTrait.html#method_encode">
 <abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr>::encode</a>() &mdash; <em>Method in class <a href="Drush/Commands/watchdog/WatchdogTrait.html"><abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr></a></em></dt>
-                    <dd></dd><dt><a href="Drush/Doctor/Commands/ConsoleTrait.html#method_ensureRoute">
-<abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr>::ensureRoute</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/ConsoleTrait.html"><abbr title="Drush\Doctor\Commands\ConsoleTrait">ConsoleTrait</abbr></a></em></dt>
-                    <dd><p>batch_process() builds a URL from the current route; dr's request has
-none, so give it the placeholder route kernel tests use.</p></dd><dt><a href="Drush/Doctor/Commands/ex/ExtensionInstallCommand.html"><abbr title="Drush\Doctor\Commands\ex\ExtensionInstallCommand">ExtensionInstallCommand</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Doctor/Commands/ex.html">Drush\Doctor\Commands\ex</a></em></dt>
+                    <dd></dd><dt><a href="Drush/Doctor/Commands/ex/ExtensionInstallCommand.html"><abbr title="Drush\Doctor\Commands\ex\ExtensionInstallCommand">ExtensionInstallCommand</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Doctor/Commands/ex.html">Drush\Doctor\Commands\ex</a></em></dt>
                     <dd><p>A copy of core's \Drupal\Core\Extension\Command\ExtensionInstallCommand
-(core commit 52603a9d54), registered with dr only on core versions that do
+(core commit 52603a9d54, and merge request 18334), registered with dr only on core versions that do
 not have that command. Remove it once they all do.</p></dd><dt><a href="Drush/Doctor/Commands/ex/ExtensionUninstallCommand.html"><abbr title="Drush\Doctor\Commands\ex\ExtensionUninstallCommand">ExtensionUninstallCommand</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Doctor/Commands/ex.html">Drush\Doctor\Commands\ex</a></em></dt>
                     <dd><p>A copy of core's \Drupal\Core\Extension\Command\ExtensionUninstallCommand
 (core commit 52603a9d54), registered with dr only on core versions that do
@@ -295,7 +295,9 @@ match nothing.</p></dd>        </dl><h2 id="letterF">F</h2>
 <abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr>::fetchRecords</a>() &mdash; <em>Method in class <a href="Drush/Commands/watchdog/WatchdogTrait.html"><abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr></a></em></dt>
                     <dd><p>Fetches the most recent matching records, formatted and keyed by wid.</p></dd><dt><a href="Drush/Commands/watchdog/WatchdogTrait.html#method_formatResult">
 <abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr>::formatResult</a>() &mdash; <em>Method in class <a href="Drush/Commands/watchdog/WatchdogTrait.html"><abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr></a></em></dt>
-                    <dd><p>Format a watchdog database row.</p></dd><dt><a href="Drush/Doctor/Commands/updatedb/UpdatedbCommand.html#method_flushOperation">
+                    <dd><p>Format a watchdog database row.</p></dd><dt><a href="Drush/Doctor/Commands/BatchTrait.html#method_finishBatch">
+<abbr title="Drush\Doctor\Commands\BatchTrait">BatchTrait</abbr>::finishBatch</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/BatchTrait.html"><abbr title="Drush\Doctor\Commands\BatchTrait">BatchTrait</abbr></a></em></dt>
+                    <dd><p>Batch finished callback: hands the aborted functions to runBatch().</p></dd><dt><a href="Drush/Doctor/Commands/updatedb/UpdatedbCommand.html#method_flushOperation">
 <abbr title="Drush\Doctor\Commands\updatedb\UpdatedbCommand">UpdatedbCommand</abbr>::flushOperation</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/updatedb/UpdatedbCommand.html"><abbr title="Drush\Doctor\Commands\updatedb\UpdatedbCommand">UpdatedbCommand</abbr></a></em></dt>
                     <dd><p>Batch operation: flushes caches between hook_update_N and post updates.</p></dd><dt><a href="Drush/Doctor/FindClasses.html"><abbr title="Drush\Doctor\FindClasses">FindClasses</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Doctor.html">Drush\Doctor</a></em></dt>
                     <dd><p>Discovers command classes in Drush's own source tree.</p></dd><dt><a href="Drush/Doctor/FindClasses.html#method_findClasses">
@@ -324,6 +326,8 @@ match nothing.</p></dd>        </dl><h2 id="letterF">F</h2>
 <abbr title="Drush\Doctor\DoctorServiceProvider">DoctorServiceProvider</abbr>::getClassesEarly</a>() &mdash; <em>Method in class <a href="Drush/Doctor/DoctorServiceProvider.html"><abbr title="Drush\Doctor\DoctorServiceProvider">DoctorServiceProvider</abbr></a></em></dt>
                     <dd></dd><dt><a href="Drush/Doctor/DoctorServiceProvider.html#method_getClassesStandard">
 <abbr title="Drush\Doctor\DoctorServiceProvider">DoctorServiceProvider</abbr>::getClassesStandard</a>() &mdash; <em>Method in class <a href="Drush/Doctor/DoctorServiceProvider.html"><abbr title="Drush\Doctor\DoctorServiceProvider">DoctorServiceProvider</abbr></a></em></dt>
+                    <dd></dd><dt><a href="Drush/Doctor/TokenlessBatchStorage.html#method_getId">
+<abbr title="Drush\Doctor\TokenlessBatchStorage">TokenlessBatchStorage</abbr>::getId</a>() &mdash; <em>Method in class <a href="Drush/Doctor/TokenlessBatchStorage.html"><abbr title="Drush\Doctor\TokenlessBatchStorage">TokenlessBatchStorage</abbr></a></em></dt>
                     <dd></dd><dt><a href="Drush/EventSubscriber/sanitize/SanitizeCommentsSubscriber.html#method_getSubscribedEvents">
 <abbr title="Drush\EventSubscriber\sanitize\SanitizeCommentsSubscriber">SanitizeCommentsSubscriber</abbr>::getSubscribedEvents</a>() &mdash; <em>Method in class <a href="Drush/EventSubscriber/sanitize/SanitizeCommentsSubscriber.html"><abbr title="Drush\EventSubscriber\sanitize\SanitizeCommentsSubscriber">SanitizeCommentsSubscriber</abbr></a></em></dt>
                     <dd></dd><dt><a href="Drush/EventSubscriber/sanitize/SanitizeSessionsSubscriber.html#method_getSubscribedEvents">
@@ -380,7 +384,11 @@ what a dump or drop should touch.</p></dd><dt><a href="Drush/Doctor/Commands/upd
 <abbr title="Drush\Doctor\Commands\updatedb\UpdatedbCommand">UpdatedbCommand</abbr>::logResult</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/updatedb/UpdatedbCommand.html"><abbr title="Drush\Doctor\Commands\updatedb\UpdatedbCommand">UpdatedbCommand</abbr></a></em></dt>
                     <dd><p>Logs the outcome of one pass of an operation.</p></dd><dt><a href="Drush/Doctor/Commands/updatedb/UpdatedbTrait.html#method_loadUpdateFiles">
 <abbr title="Drush\Doctor\Commands\updatedb\UpdatedbTrait">UpdatedbTrait</abbr>::loadUpdateFiles</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/updatedb/UpdatedbTrait.html"><abbr title="Drush\Doctor\Commands\updatedb\UpdatedbTrait">UpdatedbTrait</abbr></a></em></dt>
-                    <dd><p>Loads the update API and the .install files of installed modules.</p></dd>        </dl><h2 id="letterM">M</h2>
+                    <dd><p>Loads the update API and the .install files of installed modules.</p></dd><dt><a href="Drush/Doctor/TokenlessBatchStorage.html#method_loadWithoutToken">
+<abbr title="Drush\Doctor\TokenlessBatchStorage">TokenlessBatchStorage</abbr>::loadWithoutToken</a>() &mdash; <em>Method in class <a href="Drush/Doctor/TokenlessBatchStorage.html"><abbr title="Drush\Doctor\TokenlessBatchStorage">TokenlessBatchStorage</abbr></a></em></dt>
+                    <dd></dd><dt><a href="Drush/Doctor/TokenlessBatchStorage.html#method_load">
+<abbr title="Drush\Doctor\TokenlessBatchStorage">TokenlessBatchStorage</abbr>::load</a>() &mdash; <em>Method in class <a href="Drush/Doctor/TokenlessBatchStorage.html"><abbr title="Drush\Doctor\TokenlessBatchStorage">TokenlessBatchStorage</abbr></a></em></dt>
+                    <dd></dd>        </dl><h2 id="letterM">M</h2>
         <dl id="indexM"><dt><a href="Drush/Commands/core/MkDocsCommand.html"><abbr title="Drush\Commands\core\MkDocsCommand">MkDocsCommand</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Commands/core.html">Drush\Commands\core</a></em></dt>
                     <dd></dd><dt>$<a href="Drush/Commands/watchdog/WatchdogTrait.html#property_moduleHandler">
 <abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr>#moduleHandler</a> &mdash; <em>Property in class <a href="Drush/Commands/watchdog/WatchdogTrait.html"><abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr></a></em></dt>
@@ -430,7 +438,9 @@ speaks to both servers.</p></dd><dt><a href="Drush/Doctor/Sql/Mysql.html#method_
 <abbr title="Drush\Doctor\Commands\deploy\DeployTrait">DeployTrait</abbr>::pendingHooks</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/deploy/DeployTrait.html"><abbr title="Drush\Doctor\Commands\deploy\DeployTrait">DeployTrait</abbr></a></em></dt>
                     <dd></dd><dt><a href="Drush/Doctor/Commands/updatedb/UpdatedbCommand.html#method_postUpdateOperation">
 <abbr title="Drush\Doctor\Commands\updatedb\UpdatedbCommand">UpdatedbCommand</abbr>::postUpdateOperation</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/updatedb/UpdatedbCommand.html"><abbr title="Drush\Doctor\Commands\updatedb\UpdatedbCommand">UpdatedbCommand</abbr></a></em></dt>
-                    <dd><p>Batch operation: runs one hook_post_update_NAME().</p></dd><dt><a href="Drush/Doctor/Commands/updatedb/UpdatedbTrait.html#method_pendingUpdates">
+                    <dd><p>Batch operation: runs one hook_post_update_NAME().</p></dd><dt><a href="Drush/Doctor/Commands/updatedb/UpdatedbCommand.html#method_prepareWorker">
+<abbr title="Drush\Doctor\Commands\updatedb\UpdatedbCommand">UpdatedbCommand</abbr>::prepareWorker</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/updatedb/UpdatedbCommand.html"><abbr title="Drush\Doctor\Commands\updatedb\UpdatedbCommand">UpdatedbCommand</abbr></a></em></dt>
+                    <dd><p>Sets a worker process up like update.php, before its first operation.</p></dd><dt><a href="Drush/Doctor/Commands/updatedb/UpdatedbTrait.html#method_pendingUpdates">
 <abbr title="Drush\Doctor\Commands\updatedb\UpdatedbTrait">UpdatedbTrait</abbr>::pendingUpdates</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/updatedb/UpdatedbTrait.html"><abbr title="Drush\Doctor\Commands\updatedb\UpdatedbTrait">UpdatedbTrait</abbr></a></em></dt>
                     <dd><p>Returns the pending updates, modelled on DbUpdateController::selection().</p></dd><dt><a href="Drush/Doctor/Sql/Client.html#method_program">
 <abbr title="Drush\Doctor\Sql\Client">Client</abbr>::program</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Sql/Client.html"><abbr title="Drush\Doctor\Sql\Client">Client</abbr></a></em></dt>
@@ -487,7 +497,9 @@ commands run. The connect string users paste relies on PGPASSFILE or
 <abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr>::renderRecord</a>() &mdash; <em>Method in class <a href="Drush/Commands/watchdog/WatchdogTrait.html"><abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr></a></em></dt>
                     <dd><p>Renders one record as a two-column label/value table, or as json/yaml.</p></dd><dt><a href="Drush/Commands/watchdog/WatchdogTrait.html#method_renderTable">
 <abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr>::renderTable</a>() &mdash; <em>Method in class <a href="Drush/Commands/watchdog/WatchdogTrait.html"><abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr></a></em></dt>
-                    <dd></dd><dt><a href="Drush/Doctor/Commands/config/ConfigCommandTrait.html#method_renderTable">
+                    <dd></dd><dt><a href="Drush/Doctor/Commands/BatchTrait.html#method_runBatch">
+<abbr title="Drush\Doctor\Commands\BatchTrait">BatchTrait</abbr>::runBatch</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/BatchTrait.html"><abbr title="Drush\Doctor\Commands\BatchTrait">BatchTrait</abbr></a></em></dt>
+                    <dd><p>Runs a batch and waits for it to end.</p></dd><dt><a href="Drush/Doctor/Commands/config/ConfigCommandTrait.html#method_renderTable">
 <abbr title="Drush\Doctor\Commands\config\ConfigCommandTrait">ConfigCommandTrait</abbr>::renderTable</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/config/ConfigCommandTrait.html"><abbr title="Drush\Doctor\Commands\config\ConfigCommandTrait">ConfigCommandTrait</abbr></a></em></dt>
                     <dd><p>Prints the change list of a storage comparer as a table.</p></dd><dt><a href="Drush/Doctor/Commands/deploy/DeployCommand.html#method_runCommand">
 <abbr title="Drush\Doctor\Commands\deploy\DeployCommand">DeployCommand</abbr>::runCommand</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/deploy/DeployCommand.html"><abbr title="Drush\Doctor\Commands\deploy\DeployCommand">DeployCommand</abbr></a></em></dt>
@@ -568,7 +580,8 @@ is <code>.dump</code> of that file. Table selection does not apply to the dump.<
                     <dd></dd><dt><a href="Drush/Doctor/Sql/Client.html#method_toOptions">
 <abbr title="Drush\Doctor\Sql\Client">Client</abbr>::toOptions</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Sql/Client.html"><abbr title="Drush\Doctor\Sql\Client">Client</abbr></a></em></dt>
                     <dd></dd><dt><a href="Drush/Doctor/Sql/TableSelection.html"><abbr title="Drush\Doctor\Sql\TableSelection">TableSelection</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Doctor/Sql.html">Drush\Doctor\Sql</a></em></dt>
-                    <dd><p>Which tables a dump skips, dumps structure-only, or dumps at all.</p></dd>        </dl><h2 id="letterU">U</h2>
+                    <dd><p>Which tables a dump skips, dumps structure-only, or dumps at all.</p></dd><dt><a href="Drush/Doctor/TokenlessBatchStorage.html"><abbr title="Drush\Doctor\TokenlessBatchStorage">TokenlessBatchStorage</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Doctor.html">Drush\Doctor</a></em></dt>
+                    <dd><p>Lets the batch worker load a batch from a core BatchStorage.</p></dd>        </dl><h2 id="letterU">U</h2>
         <dl id="indexU"><dt><a href="Drush/Commands/user/UserBlockCommand.html"><abbr title="Drush\Commands\user\UserBlockCommand">UserBlockCommand</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Commands/user.html">Drush\Commands\user</a></em></dt>
                     <dd></dd><dt><a href="Drush/Commands/user/UserCancelCommand.html"><abbr title="Drush\Commands\user\UserCancelCommand">UserCancelCommand</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Commands/user.html">Drush\Commands\user</a></em></dt>
                     <dd></dd><dt><a href="Drush/Commands/user/UserCreateCommand.html"><abbr title="Drush\Commands\user\UserCreateCommand">UserCreateCommand</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Commands/user.html">Drush\Commands\user</a></em></dt>
@@ -581,13 +594,13 @@ is <code>.dump</code> of that file. Table selection does not apply to the dump.<
                     <dd></dd><dt><a href="Drush/Doctor/Commands/updatedb/UpdatedbCommand.html"><abbr title="Drush\Doctor\Commands\updatedb\UpdatedbCommand">UpdatedbCommand</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Doctor/Commands/updatedb.html">Drush\Doctor\Commands\updatedb</a></em></dt>
                     <dd><p>Runs under dr only. Drush keeps its own updatedb.</p></dd><dt><a href="Drush/Doctor/Commands/updatedb/UpdatedbCommand.html#method_updateOperation">
 <abbr title="Drush\Doctor\Commands\updatedb\UpdatedbCommand">UpdatedbCommand</abbr>::updateOperation</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/updatedb/UpdatedbCommand.html"><abbr title="Drush\Doctor\Commands\updatedb\UpdatedbCommand">UpdatedbCommand</abbr></a></em></dt>
-                    <dd><p>Batch operation: runs one hook_update_N through core's DatabaseUpdate.</p></dd><dt><a href="Drush/Doctor/Commands/updatedb/UpdatedbCommand.html#method_useUpdateContainer">
-<abbr title="Drush\Doctor\Commands\updatedb\UpdatedbCommand">UpdatedbCommand</abbr>::useUpdateContainer</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/updatedb/UpdatedbCommand.html"><abbr title="Drush\Doctor\Commands\updatedb\UpdatedbCommand">UpdatedbCommand</abbr></a></em></dt>
-                    <dd><p>Rebuilds the container with update.php's service provider.</p></dd><dt><a href="Drush/Doctor/Commands/updatedb/UpdatedbStatusCommand.html"><abbr title="Drush\Doctor\Commands\updatedb\UpdatedbStatusCommand">UpdatedbStatusCommand</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Doctor/Commands/updatedb.html">Drush\Doctor\Commands\updatedb</a></em></dt>
+                    <dd><p>Batch operation: runs one hook_update_N through core's DatabaseUpdate.</p></dd><dt><a href="Drush/Doctor/Commands/updatedb/UpdatedbStatusCommand.html"><abbr title="Drush\Doctor\Commands\updatedb\UpdatedbStatusCommand">UpdatedbStatusCommand</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Doctor/Commands/updatedb.html">Drush\Doctor\Commands\updatedb</a></em></dt>
                     <dd><p>Runs under dr only. Drush keeps its own updatedb:status.</p></dd><dt><a href="Drush/Doctor/Commands/updatedb/UpdatedbTrait.html"><abbr title="Drush\Doctor\Commands\updatedb\UpdatedbTrait">UpdatedbTrait</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Doctor/Commands/updatedb.html">Drush\Doctor\Commands\updatedb</a></em></dt>
                     <dd><p>Shared by the updatedb commands that run under dr.</p></dd><dt><a href="Drush/Doctor/Commands/updatedb/UpdatedbTrait.html#method_updateLogger">
 <abbr title="Drush\Doctor\Commands\updatedb\UpdatedbTrait">UpdatedbTrait</abbr>::updateLogger</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/updatedb/UpdatedbTrait.html"><abbr title="Drush\Doctor\Commands\updatedb\UpdatedbTrait">UpdatedbTrait</abbr></a></em></dt>
-                    <dd><p>The logger channel core's update system reports on.</p></dd>        </dl><h2 id="letterV">V</h2>
+                    <dd><p>The logger channel core's update system reports on.</p></dd><dt><a href="Drush/Doctor/TokenlessBatchStorage.html#method_update">
+<abbr title="Drush\Doctor\TokenlessBatchStorage">TokenlessBatchStorage</abbr>::update</a>() &mdash; <em>Method in class <a href="Drush/Doctor/TokenlessBatchStorage.html"><abbr title="Drush\Doctor\TokenlessBatchStorage">TokenlessBatchStorage</abbr></a></em></dt>
+                    <dd></dd>        </dl><h2 id="letterV">V</h2>
         <dl id="indexV"><dt><a href="Drush/Commands/entity/EntityTrait.html#method_validateEntityType">
 <abbr title="Drush\Commands\entity\EntityTrait">EntityTrait</abbr>::validateEntityType</a>() &mdash; <em>Method in class <a href="Drush/Commands/entity/EntityTrait.html"><abbr title="Drush\Commands\entity\EntityTrait">EntityTrait</abbr></a></em></dt>
                     <dd><p>Throws when no entity type has the given id.</p></dd><dt><a href="Drush/Commands/queue/QueueTrait.html#method_validateQueueName">
@@ -606,7 +619,9 @@ is <code>.dump</code> of that file. Table selection does not apply to the dump.<
                     <dd></dd><dt><a href="Drush/Commands/watchdog/WatchdogTrait.html"><abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr></a> &mdash; <em>Class in namespace <a href="Drush/Commands/watchdog.html">Drush\Commands\watchdog</a></em></dt>
                     <dd><p>Helpers shared by the watchdog commands.</p></dd><dt><a href="Drush/Commands/watchdog/WatchdogTrait.html#method_where">
 <abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr>::where</a>() &mdash; <em>Method in class <a href="Drush/Commands/watchdog/WatchdogTrait.html"><abbr title="Drush\Commands\watchdog\WatchdogTrait">WatchdogTrait</abbr></a></em></dt>
-                    <dd><p>Build a WHERE snippet based on given parameters.</p></dd>        </dl><h2 id="letter_">_</h2>
+                    <dd><p>Build a WHERE snippet based on given parameters.</p></dd><dt><a href="Drush/Doctor/Commands/BatchTrait.html#method_workerOutput">
+<abbr title="Drush\Doctor\Commands\BatchTrait">BatchTrait</abbr>::workerOutput</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Commands/BatchTrait.html"><abbr title="Drush\Doctor\Commands\BatchTrait">BatchTrait</abbr></a></em></dt>
+                    <dd><p>The output of a worker process, for messages logged by an operation.</p></dd>        </dl><h2 id="letter_">_</h2>
         <dl id="index_"><dt><a href="Drush/Commands/cache/CacheClearCommand.html#method___construct">
 <abbr title="Drush\Commands\cache\CacheClearCommand">CacheClearCommand</abbr>::__construct</a>() &mdash; <em>Method in class <a href="Drush/Commands/cache/CacheClearCommand.html"><abbr title="Drush\Commands\cache\CacheClearCommand">CacheClearCommand</abbr></a></em></dt>
                     <dd></dd><dt><a href="Drush/Commands/cache/CacheClearCommand.html#method___invoke">
@@ -856,6 +871,8 @@ module is installed, so its services are always available.</p></dd><dt><a href="
 <abbr title="Drush\Doctor\Sql\DumpOptions">DumpOptions</abbr>::__construct</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Sql/DumpOptions.html"><abbr title="Drush\Doctor\Sql\DumpOptions">DumpOptions</abbr></a></em></dt>
                     <dd></dd><dt><a href="Drush/Doctor/Sql/TableSelection.html#method___construct">
 <abbr title="Drush\Doctor\Sql\TableSelection">TableSelection</abbr>::__construct</a>() &mdash; <em>Method in class <a href="Drush/Doctor/Sql/TableSelection.html"><abbr title="Drush\Doctor\Sql\TableSelection">TableSelection</abbr></a></em></dt>
+                    <dd></dd><dt><a href="Drush/Doctor/TokenlessBatchStorage.html#method___construct">
+<abbr title="Drush\Doctor\TokenlessBatchStorage">TokenlessBatchStorage</abbr>::__construct</a>() &mdash; <em>Method in class <a href="Drush/Doctor/TokenlessBatchStorage.html"><abbr title="Drush\Doctor\TokenlessBatchStorage">TokenlessBatchStorage</abbr></a></em></dt>
                     <dd></dd><dt><a href="Drush/EventSubscriber/sanitize/SanitizeCommentsSubscriber.html#method___construct">
 <abbr title="Drush\EventSubscriber\sanitize\SanitizeCommentsSubscriber">SanitizeCommentsSubscriber</abbr>::__construct</a>() &mdash; <em>Method in class <a href="Drush/EventSubscriber/sanitize/SanitizeCommentsSubscriber.html"><abbr title="Drush\EventSubscriber\sanitize\SanitizeCommentsSubscriber">SanitizeCommentsSubscriber</abbr></a></em></dt>
                     <dd></dd><dt><a href="Drush/EventSubscriber/sanitize/SanitizeSessionsSubscriber.html#method___construct">
