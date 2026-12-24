@@ -13,7 +13,9 @@ dr deploy:hook
 dr cache:warm
 ```
 
-The steps run in one process, non-interactively, with their default options. If a step fails, the deployment stops.
+The steps run non-interactively, with their default options. If a step fails, the deployment stops.
+
+`updatedb` and `deploy:hook` run update functions in separate worker processes. A worker that has used half of PHP's `memory_limit` (256 MB when there is no limit) hands over to a new one, so a long series of updates does not run out of memory. Update functions therefore cannot share static variables or globals with each other, or between the passes of a batched update. Use `$sandbox`, state or the key/value store instead.
 
 ## Authoring update functions
 Below are the 3 types of update functions run by this command, in order. Choose the most appropriate for your

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drush\Doctor\Commands\config;
 
+use Drupal\Core\Batch\BatchSupervisor;
 use Drupal\Core\Command\Exception\UserAbortException;
 use Drupal\Core\Config\ConfigImporterException;
 use Drupal\Core\Config\ConfigImporterFactory;
@@ -19,7 +20,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * A copy of core's \Drupal\Core\Config\Command\ConfigImportCommand (core
- * commit 5ac1f0d7b5), registered with dr only on core versions that do not
+ * commit 5ac1f0d7b5, and merge request 18334), registered with dr only on core versions that do not
  * have that command. Remove it once they all do.
  *
  * @internal
@@ -83,7 +84,15 @@ final class ConfigImportCommand
             return Command::FAILURE;
         }
 
+        // The import can define batches, for example to import the translations
+        // of newly installed modules. Fetched lazily, because the import can
+        // rebuild the container.
+        $batch_success = \Drupal::service(BatchSupervisor::class)->run($io);
+
         $errors = $importer->getErrors();
+        if (!$batch_success) {
+            $errors[] = $this->t('A follow-up task failed.');
+        }
         if (empty($errors)) {
             $io->success((string) $this->t('The configuration was imported successfully.'));
             return Command::SUCCESS;

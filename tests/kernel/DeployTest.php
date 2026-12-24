@@ -25,7 +25,8 @@ use Symfony\Component\Console\Tester\CommandTester;
  *
  * woot ships three deploy hooks: woot_deploy_a(), the multi-pass
  * woot_deploy_batch() and woot_deploy_failing(), which throws unless the
- * woot_deploy_pass state is set.
+ * woot_deploy_pass state is set. Runs that invoke hooks start batch workers, see
+ * \Unish\Functional\DeployTest.
  */
 #[Group('commands')]
 #[RunTestsInSeparateProcesses]
@@ -96,87 +97,12 @@ class DeployTest extends KernelTestBase
         $this->assertStringContainsString('No pending deploy hooks.', $this->runCommand(new DeployHookCommand($this->kernel()))->getDisplay());
     }
 
-    public function testHook(): void
-    {
-        $this->container->get('state')->set('woot_deploy_pass', true);
-
-        $display = $this->runCommand(new DeployHookCommand($this->kernel()))->getDisplay();
-        $needles = [
-            'Deploy hook started: woot_deploy_a',
-            'This is the update message from woot_deploy_a',
-            'Deploy hook completed: woot_deploy_a',
-            'Iteration 2.',
-            'Finished at 3.',
-            'Deploy hook completed: woot_deploy_batch',
-            'Now woot_deploy_failing is passing',
-            'Finished performing deploy hooks.',
-        ];
-        foreach ($needles as $needle) {
-            $this->assertStringContainsString($needle, $display);
-        }
-        $this->assertSame(1, substr_count($display, 'Deploy hook started: woot_deploy_batch'), $display);
-        $this->assertSame([], $this->pending());
-    }
-
-    public function testFailingHook(): void
-    {
-        $tester = $this->runCommand(new DeployHookCommand($this->kernel()), expected: Command::FAILURE);
-        $display = $tester->getDisplay();
-        $this->assertStringContainsString('Deploy hook completed: woot_deploy_batch', $display);
-        $this->assertStringContainsString('This is the exception message thrown in woot_deploy_failing', $display);
-        $this->assertStringContainsString('Deploy hook failed: woot_deploy_failing', $display);
-        $this->assertStringContainsString('Deploy hooks aborted by: woot_deploy_failing', $display);
-        $this->assertSame(['woot_deploy_failing'], array_values($this->pending()));
-    }
-
     public function testDeclined(): void
     {
         $tester = new CommandTester(new DeployHookCommand($this->kernel()));
         $tester->setInputs(['no']);
         $this->assertSame(Command::FAILURE, $tester->execute([]), $tester->getDisplay());
         $this->assertCount(3, $this->pending());
-    }
-
-    /**
-     * updatedb and cache:warm are stand-ins that record their call;
-     * config:import is Drush's copy of core's command.
-     */
-    public function testDeploy(): void
-    {
-        $this->container->get('state')->set('woot_deploy_pass', true);
-        $this->exportConfig();
-        $this->container->get('config.storage.sync')->write('system.site', ['slogan' => 'Imported'] + $this->config('system.site')->getRawData());
-        $calls = [];
-        $application = $this->application($calls);
-
-        $tester = $this->runCommand($application->find(DeployCommand::NAME));
-        $display = $tester->getDisplay();
-        $this->assertSame(['updatedb', 'cache:warm'], $calls);
-        $this->assertMatchesRegularExpression('/system\.site\s+Update/', $display);
-        $this->assertSame('Imported', $this->config('system.site')->get('slogan'));
-        $this->assertSame([], $this->pending());
-        // Deploy hooks run after the config import and the cache rebuild.
-        $this->assertLessThan(strpos($display, 'Deploy hook started: woot_deploy_a'), strpos($display, 'cache rebuild'));
-        $this->assertStringContainsString('Deployment complete.', $display);
-    }
-
-    public function testDeployStopsOnFailure(): void
-    {
-        $this->exportConfig();
-        $calls = [];
-        $application = $this->application($calls);
-
-        // woot_deploy_failing() throws, so deploy:hook fails.
-        $tester = $this->runCommand($application->find(DeployCommand::NAME), expected: Command::FAILURE);
-        $this->assertSame(['updatedb'], $calls);
-        $this->assertStringContainsString('There are no changes to import.', $tester->getDisplay());
-        $this->assertStringContainsString('deploy:hook failed. Deployment stopped.', $tester->getDisplay());
-
-        $calls = [];
-        $application = $this->application($calls, ['updatedb' => 3]);
-        $this->runCommand($application->find(DeployCommand::NAME), expected: 3);
-        $this->assertSame(['updatedb'], $calls);
-        $this->assertCount(1, $this->pending());
     }
 
     /**
@@ -243,14 +169,6 @@ class DeployTest extends KernelTestBase
         $this->assertSame($expected, $tester->execute($input, ['interactive' => false]), $tester->getDisplay());
         $this->container = $this->kernel()->getContainer();
         return $tester;
-    }
-
-    /**
-     * Makes the sync directory match the active configuration.
-     */
-    protected function exportConfig(): void
-    {
-        $this->copyConfig($this->container->get('config.storage'), $this->container->get('config.storage.sync'));
     }
 
     protected function kernel(): DrupalKernelInterface

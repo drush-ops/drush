@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Drush\Commands\user;
 
+use Drupal\Core\Batch\BatchSupervisor;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
-use Drupal\Core\Routing\RouteObjectInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -14,8 +14,6 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
-use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\Routing\Route;
 
 /**
  * @internal
@@ -39,7 +37,7 @@ class UserCancelCommand
     public function __construct(
         protected EntityTypeManagerInterface $entityTypeManager,
         protected LoggerInterface $logger,
-        protected RequestStack $requestStack,
+        protected BatchSupervisor $batchSupervisor,
     ) {
     }
 
@@ -68,29 +66,18 @@ class UserCancelCommand
             if (!$io->confirm((string) $this->t('Cancel user account?'))) {
                 continue;
             }
-            // user_cancel() queues the work as a batch, which is processed
-            // here in a single pass. Drupal logs a message for us.
+            // user_cancel() defines a batch, which runs in worker processes.
+            // Drupal logs a message for us.
             user_cancel([], (int) $account->id(), $method);
-            $batch = &batch_get();
-            $batch['progressive'] = false;
-            $this->ensureRoute();
-            batch_process();
+            $success = $this->batchSupervisor->run($output);
+            // This process still holds the account as it was.
+            $this->entityTypeManager->getStorage('user')->resetCache([$account->id()]);
+            if (!$success) {
+                $io->error((string) $this->t('The account @name was not cancelled completely.', ['@name' => $account->getAccountName()]));
+                return Command::FAILURE;
+            }
         }
 
         return Command::SUCCESS;
-    }
-
-    /**
-     * batch_process() builds a URL from the current route, and the request
-     * that dr creates has none, so give it the same placeholder route that
-     * KernelTestBase uses.
-     */
-    protected function ensureRoute(): void
-    {
-        $request = $this->requestStack->getCurrentRequest();
-        if ($request && !$request->attributes->has(RouteObjectInterface::ROUTE_OBJECT)) {
-            $request->attributes->set(RouteObjectInterface::ROUTE_OBJECT, new Route('<none>'));
-            $request->attributes->set(RouteObjectInterface::ROUTE_NAME, '<none>');
-        }
     }
 }

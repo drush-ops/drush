@@ -6,6 +6,7 @@ namespace Drush\Doctor\Commands\deploy;
 
 use Drupal\Core\Batch\BatchBuilder;
 use Drupal\Core\DrupalKernelInterface;
+use Drush\Doctor\Commands\BatchTrait;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -17,7 +18,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 /**
  * Runs under dr only. Drush keeps its own deploy:hook.
  *
- * Hooks run in-process as a non-progressive batch, as in UpdatedbCommand.
+ * Hooks run as a batch in worker processes, as in UpdatedbCommand.
  *
  * @internal
  */
@@ -28,14 +29,10 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 )]
 final class DeployHookCommand
 {
+    use BatchTrait;
     use DeployTrait;
 
     public const string NAME = 'deploy:hook';
-
-    /**
-     * The hook that aborted the run, if any.
-     */
-    private ?string $aborted = null;
 
     public function __construct(
         #[Autowire(service: 'kernel')]
@@ -59,16 +56,20 @@ final class DeployHookCommand
 
         $builder = (new BatchBuilder())->setTitle((string) $this->t('Deploying'));
         foreach ($registry->getPendingUpdateFunctions() as $function) {
-            $builder->addOperation($this->hookOperation(...), [$function, $output]);
+            $builder->addOperation(self::class . ':hookOperation', [$function]);
         }
-        batch_set($builder->toArray());
-        $batch = &batch_get();
-        $batch['progressive'] = false;
-        $this->ensureRoute($this->kernel->getContainer());
-        batch_process();
+        $aborted = $this->runBatch($builder, $output);
+        // The hooks ran in other processes and may have changed the module
+        // list. The commands that deploy runs next need to know.
+        $this->kernel->rebuildContainer();
+        $this->attachConsoleLogger($this->container(), $output);
 
-        if ($this->aborted) {
-            $io->error((string) $this->t('Deploy hooks aborted by: @function', ['@function' => $this->aborted]));
+        if ($aborted === null) {
+            $io->error((string) $this->t('The deploy hooks were not completed because a worker process failed.'));
+            return Command::FAILURE;
+        }
+        if ($aborted) {
+            $io->error((string) $this->t('Deploy hooks aborted by: @function', ['@function' => implode(', ', $aborted)]));
             return Command::FAILURE;
         }
         $io->success((string) $this->t('Finished performing deploy hooks.'));
@@ -77,36 +78,41 @@ final class DeployHookCommand
 
     /**
      * Batch operation: runs one pass of one deploy hook.
+     *
      * @param array<string, mixed> $context
      */
-    public function hookOperation(string $function, OutputInterface $output, array &$context): void
+    public function hookOperation(string $function, array &$context): void
     {
         // Hooks after a failed one do not run.
-        if ($this->aborted) {
+        if (!empty($context['results']['#abort'])) {
             return;
+        }
+        if (!function_exists($function)) {
+            // Loads the deploy files.
+            $this->registry($this->container())->getPendingUpdateFunctions();
         }
         $args = ['@function' => $function];
         if (empty($context['sandbox'])) {
-            $this->logger($output)->notice('Deploy hook started: @function', $args);
+            $this->logger()->notice('Deploy hook started: @function', $args);
         }
         try {
             $message = $function($context['sandbox']);
         } catch (\Throwable $throwable) {
-            $this->aborted = $function;
-            $logger = $this->logger($output);
+            $context['results']['#abort'][] = $function;
+            $logger = $this->logger();
             $logger->error('@message', ['@message' => $throwable->getMessage()]);
             $logger->error('Deploy hook failed: @function', $args);
             return;
         }
         // A hook may have rebuilt the container, so services are fetched anew.
-        $logger = $this->logger($output);
+        $logger = $this->logger();
         if ($message) {
             $logger->notice('@message', ['@message' => $this->plainText($message)]);
         }
         $context['finished'] = (float) ($context['sandbox']['#finished'] ?? 1);
         unset($context['sandbox']['#finished']);
         if ($context['finished'] >= 1) {
-            $this->registry($this->kernel->getContainer())->registerInvokedUpdates([$function]);
+            $this->registry($this->container())->registerInvokedUpdates([$function]);
             $logger->notice('Deploy hook completed: @function', $args);
         }
     }
@@ -114,10 +120,10 @@ final class DeployHookCommand
     /**
      * The deploy logger channel of the current container, sent to the console.
      */
-    protected function logger(OutputInterface $output): LoggerInterface
+    protected function logger(): LoggerInterface
     {
-        $container = $this->kernel->getContainer();
-        $this->attachConsoleLogger($container, $output);
+        $container = $this->container();
+        $this->attachConsoleLogger($container, $this->workerOutput());
         return $container->get('logger.factory')->get('deploy');
     }
 }

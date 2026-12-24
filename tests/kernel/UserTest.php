@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Unish;
 
 use Drupal\Component\Serialization\Yaml;
+use Drupal\Core\Batch\BatchSupervisor;
 use Drupal\Core\Datetime\DateFormatterInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\KernelTests\KernelTestBase;
@@ -216,23 +217,18 @@ class UserTest extends KernelTestBase
         $tester->execute(['name' => 'nobody', 'password' => 'newpass']);
     }
 
-    public function testCancelDeleteContent(): void
+    /**
+     * See \Unish\Functional\UserCancelTest for accounts that are cancelled.
+     */
+    public function testCancelDeclined(): void
     {
-        $uid = (int) $this->createExampleUser()->id();
-
-        $tester = new CommandTester(new UserCancelCommand($this->entityTypeManager, $this->logger, $this->container->get('request_stack')));
-        $tester->setInputs(['yes']);
+        $this->createExampleUser();
+        $tester = new CommandTester(new UserCancelCommand($this->entityTypeManager, $this->logger, $this->container->get(BatchSupervisor::class)));
+        $tester->setInputs(['no']);
         $this->assertSame(Command::SUCCESS, $tester->execute(['names' => self::NAME, '--delete-content' => true], ['interactive' => true]));
         $display = $tester->getDisplay();
         $this->assertStringContainsString('All content created by example will be deleted.', $display);
         $this->assertStringContainsString('Cancel user account?', $display);
-        $this->assertNull($this->entityTypeManager->getStorage('user')->load($uid));
-
-        // Declining leaves the account alone.
-        $this->createExampleUser();
-        $tester = new CommandTester(new UserCancelCommand($this->entityTypeManager, $this->logger, $this->container->get('request_stack')));
-        $tester->setInputs(['no']);
-        $this->assertSame(Command::SUCCESS, $tester->execute(['names' => self::NAME, '--delete-content' => true], ['interactive' => true]));
         $this->assertInstanceOf(UserInterface::class, $this->loadExampleUser());
     }
 
@@ -241,7 +237,7 @@ class UserTest extends KernelTestBase
         $commands = [
             [new UserBlockCommand($this->entityTypeManager, $this->logger), ['names' => 'nobody']],
             [new UserUnblockCommand($this->entityTypeManager, $this->logger), ['--uid' => '99']],
-            [new UserCancelCommand($this->entityTypeManager, $this->logger, $this->container->get('request_stack')), ['--mail' => 'nobody@example.com']],
+            [new UserCancelCommand($this->entityTypeManager, $this->logger, $this->container->get(BatchSupervisor::class)), ['--mail' => 'nobody@example.com']],
             [new UserInformationCommand($this->entityTypeManager, $this->dateFormatter, $this->logger), []],
         ];
         foreach ($commands as [$command, $input]) {
