@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drush\Doctor\Commands\ex;
 
+use Drupal\Core\Batch\BatchSupervisor;
 use Drupal\Core\Command\Exception\UserAbortException;
 use Drupal\Core\Extension\Exception\ObsoleteExtensionException;
 use Drupal\Core\Extension\Exception\UnknownExtensionException;
@@ -27,7 +28,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
  * A copy of core's \Drupal\Core\Extension\Command\ExtensionInstallCommand
- * (core commit 52603a9d54), registered with dr only on core versions that do
+ * (core commit 52603a9d54, and merge request 18334), registered with dr only on core versions that do
  * not have that command. Remove it once they all do.
  *
  * @internal
@@ -217,6 +218,19 @@ final class ExtensionInstallCommand
             }
         } catch (\Exception $e) {
             $io->error($e->getMessage());
+            return Command::FAILURE;
+        }
+
+        // Installing extensions can define batches, for example to import
+        // translations. Fetched lazily, because the install rebuilds the
+        // container.
+        if (!\Drupal::service(BatchSupervisor::class)->run($output)) {
+            $io->error((string) $this->formatPlural(
+                count($resolved),
+                'The @type was installed, but a follow-up task failed.',
+                'The @types were installed, but a follow-up task failed.',
+                ['@type' => $type],
+            ));
             return Command::FAILURE;
         }
 

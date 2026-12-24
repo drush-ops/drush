@@ -2,6 +2,9 @@
 
 namespace Drush\Doctor;
 
+use Drupal\Core\Batch\BatchSupervisor;
+use Drupal\Core\Batch\BatchWorker;
+use Drupal\Core\Batch\Command\BatchProcessCommand;
 use Drupal\Core\Config\Command\ConfigExportCommand as CoreConfigExportCommand;
 use Drupal\Core\Config\Command\ConfigImportCommand as CoreConfigImportCommand;
 use Drupal\Core\Config\ConfigImporterFactory;
@@ -66,6 +69,7 @@ use Grasmash\YamlCli\Command\UpdateKeyCommand;
 use Grasmash\YamlCli\Command\UpdateValueCommand;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Definition;
+use Symfony\Component\DependencyInjection\Reference;
 
 class DoctorServiceProvider implements ServiceProviderInterface
 {
@@ -80,6 +84,12 @@ class DoctorServiceProvider implements ServiceProviderInterface
         if (isset($modules['system'])) {
             // Drupal is installed, so add classes that require it.
             $classes = array_merge($classes, self::getClassesStandard($modules));
+            // Core merge request 18334 adds the batch runner. Look for the service,
+            // because the autoloader falls back to Drush's copy of the class.
+            if (!$container->hasDefinition(BatchSupervisor::class)) {
+                self::registerBatchRunner($container);
+                $classes[] = BatchProcessCommand::class;
+            }
             // Core has its own config:export from 12.1. The copy needs the
             // SyncFactory service.
             if (!class_exists(CoreConfigExportCommand::class) && $container->hasDefinition(SyncFactory::class)) {
@@ -132,6 +142,21 @@ class DoctorServiceProvider implements ServiceProviderInterface
                 ->addTag('event_subscriber');
             $container->setDefinition($className, $definition);
         }
+    }
+
+    /**
+     * Registers the copy of core's batch runner in src-drupal-compatibility/.
+     */
+    private static function registerBatchRunner(ContainerBuilder $container): void
+    {
+        $container->setDefinition(BatchSupervisor::class, (new Definition(BatchSupervisor::class))
+            ->setAutowired(true)
+            ->setPublic(true));
+        $container->setDefinition(TokenlessBatchStorage::class, (new Definition(TokenlessBatchStorage::class))
+            ->setAutowired(true));
+        $container->setDefinition(BatchWorker::class, (new Definition(BatchWorker::class))
+            ->setAutowired(true)
+            ->setArgument('$storage', new Reference(TokenlessBatchStorage::class)));
     }
 
     /**

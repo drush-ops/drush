@@ -11,3 +11,9 @@
 function drush_empty_module_update_8001() {
   return 'The update ran';
 }
+
+// Updates that a test defines, for processes that the test starts.
+// See \Unish\Functional\UpdatedbTest::loadFixtures().
+foreach (array_filter(explode(PATH_SEPARATOR, (string) getenv('UNISH_UPDATE_FIXTURES'))) as $file) {
+  require_once $file;
+}

@@ -2,10 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Unish;
+namespace Unish\Functional;
 
-use Drupal\KernelTests\KernelTestBase;
-use Drupal\TestTools\Attribute\ShareEnvironment;
 use Drush\Doctor\Commands\deploy\DeployHookCommand;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -21,17 +19,10 @@ use Symfony\Component\Console\Tester\CommandTester;
  */
 #[Group('commands')]
 #[RunTestsInSeparateProcesses]
-#[ShareEnvironment]
 #[CoversClass(DeployHookCommand::class)]
-class DeployModuleNameTest extends KernelTestBase
+class DeployModuleNameTest extends FunctionalTestBase
 {
-    protected static $modules = ['system', 'user', 'woot_deploy'];
-
-    protected function resetEnvironment(): void
-    {
-        parent::resetEnvironment();
-        $this->container->get('keyvalue')->get('deploy_hook')->deleteAll();
-    }
+    protected static $modules = ['woot_deploy'];
 
     public function testModuleNameContainingDeploy(): void
     {
@@ -43,7 +34,7 @@ class DeployModuleNameTest extends KernelTestBase
 
     protected function deployHook(): string
     {
-        $tester = new CommandTester(new DeployHookCommand($this->container->get('kernel')));
+        $tester = new CommandTester(new DeployHookCommand($this->kernel));
         $this->assertSame(Command::SUCCESS, $tester->execute([], ['interactive' => false]), $tester->getDisplay());
         return $tester->getDisplay();
     }

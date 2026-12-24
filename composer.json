@@ -65,7 +65,8 @@
   },
   "autoload-dev": {
     "psr-4": {
-      "Unish\\": "tests/kernel"
+      "Unish\\": "tests/kernel",
+      "Unish\\Functional\\": "tests/functional"
     }
   },
   "config": {
@@ -97,6 +98,7 @@
       "@lint",
       "@phpunit",
       "@kernel",
+      "@functional",
       "@cs"
     ],
     "api": "php $HOME/bin/doctum.phar --ansi --ignore-parse-errors update doctum-config.php",
@@ -106,7 +108,8 @@
     "sut:si": "cd sut && dr install ${INSTALL_PROFILE:-minimal}",
     "phpunit": "php -d sendmail_path='true' vendor/bin/phpunit --colors=always --testdox --configuration tests",
     "unit": "composer phpunit -- --testsuite unit",
-    "kernel": "php -d sendmail_path='true' vendor/bin/phpunit --colors=always --testdox --configuration tests/phpunit.kernel.xml.dist"
+    "kernel": "php -d sendmail_path='true' vendor/bin/phpunit --colors=always --testdox --configuration tests/phpunit.kernel.xml.dist --testsuite kernel",
+    "functional": "php -d sendmail_path='true' vendor/bin/phpunit --colors=always --testdox --configuration tests/phpunit.kernel.xml.dist --testsuite functional"
   },
   "extra": {
     "installer-paths": {

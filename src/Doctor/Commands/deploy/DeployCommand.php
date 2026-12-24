@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drush\Doctor\Commands\deploy;
 
+use Drupal\Core\Batch\BatchSupervisor;
 use Drupal\Core\DrupalKernelInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drush\Doctor\Commands\updatedb\UpdatedbCommand;
@@ -72,6 +73,11 @@ final class DeployCommand
                 self::REBUILD => $this->rebuild(),
                 default => $this->runCommand($name, $application, $output),
             };
+            // A step can leave a batch behind, such as the translation import of
+            // a config:import that comes from a core without the batch runner.
+            if ($code === Command::SUCCESS && !$this->kernel->getContainer()->get(BatchSupervisor::class)->run($output)) {
+                $code = Command::FAILURE;
+            }
             if ($code !== Command::SUCCESS) {
                 $io->error((string) $this->t('@name failed. Deployment stopped.', ['@name' => $name]));
                 return $code;

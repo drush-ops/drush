@@ -8,7 +8,8 @@ use Drupal\Core\Batch\BatchBuilder;
 use Drupal\Core\DrupalKernelInterface;
 use Drupal\Core\Extension\Requirement\RequirementSeverity;
 use Drupal\Core\Update\DatabaseUpdate;
-use Drupal\Core\Update\UpdateServiceProvider;
+use Drupal\Core\Update\UpdateCacheBackendFactory;
+use Drush\Doctor\Commands\BatchTrait;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -21,16 +22,19 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 /**
  * Runs under dr only. Drush keeps its own updatedb.
  *
- * dr boots the standard kernel, so this command switches to the container
- * update.php runs with (UpdateServiceProvider: null caches, a compiler pass
- * that tolerates missing services) by rebuilding the container itself, and
- * switches back at the end. Updates run in-process as a non-progressive batch.
+ * The updates run as a batch in worker processes, so memory that accumulates
+ * during a long run is released, and a fatal error in an update does not end
+ * this process, which has to restore maintenance mode.
  *
- * @todo Drop useUpdateContainer() and the invalidateContainer() call in
- *   afterOperation() once Drush requires Drupal 12.1, where dr can boot
- *   UpdateKernel through the kernel.class context value, and require that
- *   kernel instead. UpdateKernel never caches its container.
- *   See https://www.drupal.org/node/3638095
+ * dr boots the standard kernel, so the workers switch to the container that
+ * update.php runs with (UpdateServiceProvider: null caches, a compiler pass
+ * that tolerates missing services). This process keeps the standard one.
+ *
+ * @todo Drop the DRUSH_UPDATE_CONTAINER variable, prepareWorker()'s rebuild and
+ *   the invalidateContainer() call in afterOperation() once Drush requires
+ *   Drupal 12.1, where dr can boot UpdateKernel through the kernel.class
+ *   context value, and pass that to the workers instead. UpdateKernel never
+ *   caches its container. See https://www.drupal.org/node/3638095
  *
  * @internal
  */
@@ -42,21 +46,15 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 )]
 final class UpdatedbCommand
 {
+    use BatchTrait;
     use UpdatedbTrait;
 
     public const string NAME = 'updatedb';
 
     /**
-     * Key of the update provider in $GLOBALS['conf']['container_service_providers'].
+     * Whether this worker process is set up to run updates.
      */
-    private const string PROVIDER = 'drush_updatedb';
-
-    /**
-     * Functions that aborted, in order.
-     *
-     * @var string[]
-     */
-    private array $aborted = [];
+    private static bool $workerPrepared = false;
 
     public function __construct(
         #[Autowire(service: 'kernel')]
@@ -93,25 +91,27 @@ final class UpdatedbCommand
             return Command::FAILURE;
         }
 
-        $this->useUpdateContainer($output);
-        $maintenanceMode = (bool) $this->container()->get('state')->get('system.maintenance_mode');
+        $maintenanceMode = (bool) $container->get('state')->get('system.maintenance_mode');
         try {
-            $this->container()->get('state')->set('system.maintenance_mode', true);
-            $this->runUpdates($start, $output);
+            $container->get('state')->set('system.maintenance_mode', true);
+            $aborted = $this->runUpdates($start, $output);
         } finally {
             if (!$maintenanceMode) {
-                $this->container()->get('state')->set('system.maintenance_mode', false);
+                $container->get('state')->set('system.maintenance_mode', false);
             }
-            unset($GLOBALS['conf']['container_service_providers'][self::PROVIDER]);
-            // Rebuilds and caches a standard container compiled from the
-            // updated code, which the update container must never be.
+            // The updates ran in other processes and may have changed the
+            // module list, so read it anew before invoking any hook.
+            $this->kernel->rebuildContainer();
             drupal_flush_all_caches();
             $this->attachConsoleLogger($this->container(), $output);
         }
-        $output->writeln(sprintf('Peak memory usage: %.1f MB', memory_get_peak_usage(true) / 1048576), OutputInterface::VERBOSITY_VERBOSE);
 
-        if ($this->aborted) {
-            $io->error((string) $this->t('Update aborted by: @functions', ['@functions' => implode(', ', $this->aborted)]));
+        if ($aborted === null) {
+            $io->error((string) $this->t('The updates were not completed because a worker process failed.'));
+            return Command::FAILURE;
+        }
+        if ($aborted) {
+            $io->error((string) $this->t('Update aborted by: @functions', ['@functions' => implode(', ', $aborted)]));
             return Command::FAILURE;
         }
         $io->success((string) $this->t('Finished performing updates.'));
@@ -156,8 +156,11 @@ final class UpdatedbCommand
      *
      * @param array<string, int> $start
      *   The first hook_update_N to run, keyed by module.
+     *
+     * @return string[]|null
+     *   See runBatch().
      */
-    protected function runUpdates(array $start, OutputInterface $output): void
+    protected function runUpdates(array $start, OutputInterface $output): ?array
     {
         $updates = update_resolve_dependencies($start);
         $dependencyMap = [];
@@ -178,34 +181,44 @@ final class UpdatedbCommand
                 $this->container()->get('update.update_hook_registry')->setInstalledVersion($update['module'], $update['number'] - 1);
                 unset($start[$update['module']]);
             }
-            $builder->addOperation($this->updateOperation(...), [$update['module'], $update['number'], $dependencyMap[$function], $output]);
+            $builder->addOperation(self::class . ':updateOperation', [$update['module'], $update['number'], $dependencyMap[$function]]);
             $operations++;
         }
 
         $postUpdates = $this->container()->get('update.post_update_registry')->getPendingUpdateFunctions();
         if ($postUpdates && $operations) {
             // Post updates see the code and services as left by the updates.
-            $builder->addOperation($this->flushOperation(...), [$output]);
+            $builder->addOperation(self::class . ':flushOperation');
         }
         foreach ($postUpdates as $function) {
-            $builder->addOperation($this->postUpdateOperation(...), [$function, $output]);
+            $builder->addOperation(self::class . ':postUpdateOperation', [$function]);
         }
 
-        batch_set($builder->toArray());
-        $batch = &batch_get();
-        $batch['progressive'] = false;
-        $this->ensureRoute($this->container());
-        batch_process();
+        // Workers must not boot from a container that was compiled before the
+        // code was updated.
+        $this->kernel->invalidateContainer();
+        // Read by src/Doctor/autoload_file.php in the workers, which inherit it.
+        $_ENV['DRUSH_UPDATE_CONTAINER'] = '1';
+        try {
+            return $this->runBatch($builder, $output);
+        } finally {
+            unset($_ENV['DRUSH_UPDATE_CONTAINER']);
+        }
     }
 
     /**
      * Batch operation: runs one hook_update_N through core's DatabaseUpdate.
      */
-    public function updateOperation(string $module, int $number, array $dependencyMap, OutputInterface $output, array &$context): void
+    public function updateOperation(string $module, int $number, array $dependencyMap, array &$context): void
     {
         $function = $module . '_update_' . $number;
+        // The pass that aborted asked for another one.
+        if (in_array($function, $context['results']['#abort'] ?? [], true)) {
+            return;
+        }
+        $this->prepareWorker();
         // doOne() returns early for an update that depends on an aborted one.
-        if (!array_intersect($context['results']['#abort'] ?? [], [...$dependencyMap, $function])) {
+        if (!array_intersect($context['results']['#abort'] ?? [], $dependencyMap)) {
             $this->logStart($function, $context);
         }
         $container = $this->container();
@@ -215,15 +228,19 @@ final class UpdatedbCommand
             // doOne() catches and logs exceptions; errors reach here.
             $this->recordError($function, $throwable, $context);
         }
-        $this->afterOperation($container, $output);
+        $this->afterOperation($container);
         $this->logResult($function, $context, $context['results'][$module][$number] ?? null);
     }
 
     /**
      * Batch operation: runs one hook_post_update_NAME().
      */
-    public function postUpdateOperation(string $function, OutputInterface $output, array &$context): void
+    public function postUpdateOperation(string $function, array &$context): void
     {
+        if (in_array($function, $context['results']['#abort'] ?? [], true)) {
+            return;
+        }
+        $this->prepareWorker();
         [$extension, $name] = explode('_post_update_', $function, 2);
         if (empty($context['results']['#abort'])) {
             $this->logStart($function, $context);
@@ -234,29 +251,42 @@ final class UpdatedbCommand
         } catch (\Throwable $throwable) {
             $this->recordError($function, $throwable, $context);
         }
-        $this->afterOperation($container, $output);
+        $this->afterOperation($container);
         $this->logResult($function, $context, $context['results'][$extension][$name] ?? null);
     }
 
     /**
      * Batch operation: flushes caches between hook_update_N and post updates.
      */
-    public function flushOperation(OutputInterface $output): void
+    public function flushOperation(): void
     {
+        $this->prepareWorker();
         $container = $this->container();
         drupal_flush_all_caches();
-        $this->afterOperation($container, $output);
+        $this->afterOperation($container);
     }
 
     /**
-     * Rebuilds the container with update.php's service provider.
+     * Sets a worker process up like update.php, before its first operation.
      */
-    protected function useUpdateContainer(OutputInterface $output): void
+    protected function prepareWorker(): void
     {
-        $GLOBALS['conf']['container_service_providers'][self::PROVIDER] = UpdateServiceProvider::class;
-        $container = $this->container();
-        $this->kernel->rebuildContainer();
-        $this->afterOperation($container, $output);
+        if (self::$workerPrepared) {
+            return;
+        }
+        self::$workerPrepared = true;
+        // Disables config overrides, as update.php does.
+        if (!defined('MAINTENANCE_MODE')) {
+            define('MAINTENANCE_MODE', 'update');
+        }
+        // The provider is registered, but a request to the site may have cached
+        // a standard container, which this process then booted from.
+        if (!$this->container()->get('cache_factory') instanceof UpdateCacheBackendFactory) {
+            $this->kernel->rebuildContainer();
+        }
+        $this->kernel->invalidateContainer();
+        $this->attachConsoleLogger($this->container(), $this->workerOutput());
+        $this->loadUpdateFiles();
     }
 
     /**
@@ -268,12 +298,12 @@ final class UpdatedbCommand
      * also happens when an update installs a module. Console logging is
      * re-attached for the same reason.
      */
-    protected function afterOperation(ContainerInterface $before, OutputInterface $output): void
+    protected function afterOperation(ContainerInterface $before): void
     {
         $container = $this->container();
         if ($container !== $before) {
             $this->kernel->invalidateContainer();
-            $this->attachConsoleLogger($container, $output);
+            $this->attachConsoleLogger($container, $this->workerOutput());
         }
     }
 
@@ -314,10 +344,7 @@ final class UpdatedbCommand
         if (in_array($function, $context['results']['#abort'] ?? [], true)) {
             // A failed pass returns no message; any stored one is left over
             // from an earlier pass and was already logged.
-            if (!in_array($function, $this->aborted, true)) {
-                $this->aborted[] = $function;
-                $logger->error('Update failed: @function', $args);
-            }
+            $logger->error('Update failed: @function', $args);
             return;
         }
         if ($result === null) {
@@ -330,13 +357,5 @@ final class UpdatedbCommand
         if ($context['finished'] >= 1) {
             $logger->notice('Update completed: @function', $args);
         }
-    }
-
-    /**
-     * The current container, which changes as the run rebuilds it.
-     */
-    protected function container(): ContainerInterface
-    {
-        return $this->kernel->getContainer();
     }
 }

@@ -137,6 +137,7 @@ jobs:
             - run: .circleci/highest.sh
       - run: composer -n unit -- --log-junit /tmp/results/unit/junit.xml
       - run: composer -n kernel -- --log-junit /tmp/results/kernel/junit.xml
+      - run: composer -n functional -- --log-junit /tmp/results/functional/junit.xml
 
 workflows:
   drush:

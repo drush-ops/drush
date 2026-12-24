@@ -2,7 +2,7 @@
 
 /**
  * @file
- * PHPUnit bootstrap for the kernel suite.
+ * PHPUnit bootstrap for the kernel and functional suites.
  *
  * Chains Drupal core's test bootstrap so that KernelTestBase and the test
  * namespaces of every module under sut/ (including woot) autoload.
@@ -41,6 +41,17 @@ if (!getenv('SIMPLETEST_DB') && ($url = getenv('UNISH_DB_URL'))) {
     putenv("SIMPLETEST_DB=$url");
     $_ENV['SIMPLETEST_DB'] = $_SERVER['SIMPLETEST_DB'] = $url;
 }
+
+// BrowserTestBase insists on a base URL. The functional suite makes no requests.
+if (!getenv('SIMPLETEST_BASE_URL')) {
+    putenv('SIMPLETEST_BASE_URL=http://localhost');
+    $_ENV['SIMPLETEST_BASE_URL'] = $_SERVER['SIMPLETEST_BASE_URL'] = 'http://localhost';
+}
+
+// Processes that a functional test starts must boot the site under test, not
+// the DDEV site that this variable selects.
+putenv('DRUPAL_DEV_SITE_PATH');
+unset($_ENV['DRUPAL_DEV_SITE_PATH'], $_SERVER['DRUPAL_DEV_SITE_PATH']);
 
 // Core's deprecation handler also reads SYMFONY_DEPRECATIONS_HELPER. Any value
 // other than "disabled" (such as CI's "disabled=1") turns project ignores
