@@ -76,7 +76,7 @@
   <meta property="og:type" content="website" />
 <meta property="og:title" content="Unish - Drush" />
 <meta property="og:description" content="A command line shell and Unix scripting interface for Drupal" />
-<meta property="og:image" content="https://www.drush.org/15.x/assets/images/social/contribute/unish.png" />
+<meta property="og:image" content="https://www.drush.org/latest/assets/images/social/contribute/unish.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -84,7 +84,7 @@
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="Unish - Drush" />
 <meta property="twitter:description" content="A command line shell and Unix scripting interface for Drupal" />
-<meta property="twitter:image" content="https://www.drush.org/15.x/assets/images/social/contribute/unish.png" />
+<meta property="twitter:image" content="https://www.drush.org/latest/assets/images/social/contribute/unish.png" />
 </head>
   
   
@@ -4404,7 +4404,7 @@
 <li><code>git clone https://github.com/drush-ops/drush.git</code></li>
 <li><code>cd drush</code></li>
 <li><code>composer install</code></li>
-<li>Set <code>UNISH_DB_URL</code> for the kernel suite, for example <code>sqlite://localhost/:memory:?module=sqlite</code>.</li>
+<li>Set <code>UNISH_DB_URL</code> for the kernel and functional suites, for example <code>sqlite://localhost/:memory:?module=sqlite</code>.</li>
 <li>Run all test suites: <code>composer test</code></li>
 </ol>
 <h2 id="ddev">DDEV<a class="headerlink" href="#ddev" title="Permanent link">&para;</a></h2>
@@ -4419,6 +4419,7 @@
 <li>Run only one test suite<ul>
 <li><code>composer unit</code></li>
 <li><code>composer kernel</code></li>
+<li><code>composer functional</code></li>
 </ul>
 </li>
 <li>Run only tests matching a regex: <code>composer kernel -- --filter testUserRole</code></li>
@@ -4428,6 +4429,7 @@
 <ul>
 <li><strong>Unit tests</strong> operate on functions that take values and return results without creating side effects. No database connection is required to run these tests, and no Drupal site is set up. They are configured in <a href="https://github.com/drush-ops/drush/blob/15.x/tests/phpunit.xml.dist">tests/phpunit.xml.dist</a>.</li>
 <li><strong>Kernel tests</strong> extend Drupal core's <code>KernelTestBase</code> and drive a command directly with Symfony's <code>CommandTester</code>, the way Drupal core tests its own console commands. They run from <a href="https://github.com/drush-ops/drush/blob/15.x/tests/phpunit.kernel.xml.dist">tests/phpunit.kernel.xml.dist</a>, whose bootstrap chains core's test bootstrap and derives <code>SIMPLETEST_DB</code> from <code>UNISH_DB_URL</code>. Each test gets a fresh, minimal Drupal with only the modules it lists. A class marked <code>#[ShareEnvironment]</code> builds that Drupal once, in <code>setUpEnvironment()</code>, and its test methods share the database; see the <a href="https://www.drupal.org/node/3623403">change record</a>. <a href="https://github.com/drush-ops/drush/blob/15.x/tests/kernel/QueueTest.php">QueueTest</a> is a good model, both for Drush's own commands and for commands that ship in your module.</li>
+<li><strong>Functional tests</strong> extend <code>FunctionalTestBase</code>, which is Drupal core's <code>BrowserTestBase</code> without the browser. They are for commands that start other processes, such as the batch workers of <code>updatedb</code>, <code>deploy:hook</code> and <code>user:cancel</code>: those processes need a site that they can boot, which a kernel test does not have. They need no web server, and share the configuration of the kernel suite. Every test method installs Drupal, so prefer a kernel test where one will do.</li>
 </ul>
 
 

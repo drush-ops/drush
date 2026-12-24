@@ -76,7 +76,7 @@
   <meta property="og:type" content="website" />
 <meta property="og:title" content="Deploy - Drush" />
 <meta property="og:description" content="A command line shell and Unix scripting interface for Drupal" />
-<meta property="og:image" content="https://www.drush.org/15.x/assets/images/social/deploycommand.png" />
+<meta property="og:image" content="https://www.drush.org/latest/assets/images/social/deploycommand.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -84,7 +84,7 @@
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="Deploy - Drush" />
 <meta property="twitter:description" content="A command line shell and Unix scripting interface for Drupal" />
-<meta property="twitter:image" content="https://www.drush.org/15.x/assets/images/social/deploycommand.png" />
+<meta property="twitter:image" content="https://www.drush.org/latest/assets/images/social/deploycommand.png" />
 </head>
   
   
@@ -4389,7 +4389,8 @@ dr<span class="w"> </span>cache:rebuild
 dr<span class="w"> </span>deploy:hook
 dr<span class="w"> </span>cache:warm
 </code></pre></div>
-<p>The steps run in one process, non-interactively, with their default options. If a step fails, the deployment stops.</p>
+<p>The steps run non-interactively, with their default options. If a step fails, the deployment stops.</p>
+<p><code>updatedb</code> and <code>deploy:hook</code> run update functions in separate worker processes. A worker that has used half of PHP's <code>memory_limit</code> (256 MB when there is no limit) hands over to a new one, so a long series of updates does not run out of memory. Update functions therefore cannot share static variables or globals with each other, or between the passes of a batched update. Use <code>$sandbox</code>, state or the key/value store instead.</p>
 <h2 id="authoring-update-functions">Authoring update functions<a class="headerlink" href="#authoring-update-functions" title="Permanent link">&para;</a></h2>
 <p>Below are the 3 types of update functions run by this command, in order. Choose the most appropriate for your
 need. <strong>Exercise caution when implementing <code>HOOK_update_N()</code></strong> — the full API isn't available to you, see <a href="https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Extension!module.api.php/function/hook_update_N">the
