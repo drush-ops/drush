@@ -45,7 +45,8 @@ final class TokenlessBatchStorage implements BatchStorageInterface, TokenlessBat
         return $batch ? unserialize($batch) : false;
     }
 
-    public function load($id)
+    // @phpstan-ignore return.unusedType (core documents only array, but returns FALSE when there is no such batch)
+    public function load($id): array|false
     {
         return $this->storage->load($id);
     }
