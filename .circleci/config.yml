@@ -122,7 +122,7 @@ jobs:
             and:
               - equal: [ lowest, << parameters.release >> ]
           steps:
-            - run: composer -n update --prefer-lowest
+            - run: $HOME/drush/.circleci/lowest.sh
       - unless:
           condition:
             and:
