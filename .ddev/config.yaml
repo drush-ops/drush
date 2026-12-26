@@ -24,6 +24,9 @@ web_environment:
   - UNISH_DB_URL=mysql://root:root@db/unish_dev?module=mysql
 #  - "UNISH_DB_URL=sqlite://:memory:?module=sqlite"
 #  - UNISH_DB_URL=pgsql://db:db@db:5432?module=pgsql
+  # In a git worktree, .git points outside the container, so Composer cannot
+  # detect the root version. Update this when a new major branch opens.
+  - COMPOSER_ROOT_VERSION=13.x-dev
   - DRUSH_OPTIONS_URI=$DDEV_PRIMARY_URL
   - EDITOR=nano
   - DRUSH_ALLOW_XDEBUG=1
